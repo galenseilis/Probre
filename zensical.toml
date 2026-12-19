@@ -25,6 +25,7 @@ nav = [
     { "7. Structured data" = "07-tutorial-structured-data.md" },
   ] },
   { "Guides" = [
+    { "Visual guide" = "19-visual-guide.md" },
     { "Backend selection" = "08-backends.md" },
     { "Regex induction" = "09-inductors.md" },
     { "Cookbook" = "16-cookbook.md" },

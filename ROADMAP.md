@@ -122,6 +122,7 @@ learned slot dependencies are still planned.
 
 - [x] API docs (`cargo doc`) and README examples
 - [x] Hosted documentation site: Zensical config (`zensical.toml`) plus GitHub Actions deployment to GitHub Pages (`.github/workflows/docs.yml`)
+- [x] Visual guide with model/regex/data-flow diagrams (`docs/19-visual-guide.md`)
 - [x] CLI (`fit`, `score`, `sample`, `explain`, `parse`, `fields`, `induce`) with `--model ast|pfa|hybrid`
 - [x] Model save/load (`fit --save`, `score/sample --load`) via versioned JSON (all three backends)
 - [ ] Python wrapper package (later)

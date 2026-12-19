@@ -26,6 +26,7 @@ Read these in order. Each chapter builds on the previous one.
 | 8 | [Cookbook: common recipes](16-cookbook.md) | Copy-paste solutions for frequent tasks | reference |
 | 9 | [Evaluating a model](17-evaluation.md) | Held-out scores, separation, AUC, thresholds | 15 min |
 | 10 | [Derivations](18-derivations.md) | All the ways a string can match (advanced) | 15 min |
+| 11 | [Visual guide](19-visual-guide.md) | Diagrams of models, regex structure, and data flow | 10 min |
 
 ### I know regexes and want to use the library
 
@@ -43,6 +44,7 @@ Read [Probabilities, gently](05-probabilities-explained.md) first, then the
 - [Cookbook](16-cookbook.md) — recipes for frequent tasks
 - [Evaluating a model](17-evaluation.md) — measuring quality
 - [Derivations](18-derivations.md) — ambiguity and parse traces
+- [Visual guide](19-visual-guide.md) — diagrams of models, regexes, and input/output
 - [CLI reference](10-cli-reference.md) — every command and flag
 - [Rust API reference](11-api-reference.md) — every public type and method
 - [Configuration & tuning](12-configuration-and-tuning.md) — smoothing, caps, lambda

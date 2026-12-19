@@ -28,6 +28,7 @@ No math or machine-learning background required.
 | Find a quick recipe | [16. Cookbook](docs/16-cookbook.md) |
 | Measure model quality | [17. Evaluation](docs/17-evaluation.md) |
 | Understand ambiguity | [18. Derivations](docs/18-derivations.md) |
+| See model/data diagrams | [19. Visual guide](docs/19-visual-guide.md) |
 | Tune parameters | [12. Configuration](docs/12-configuration-and-tuning.md) |
 | Get unstuck | [13. FAQ](docs/13-faq-and-troubleshooting.md) |
 | Learn the theory | [15. Math appendix](docs/15-math-appendix.md) |
