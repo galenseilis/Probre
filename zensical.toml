@@ -1,14 +1,14 @@
 [project]
 site_name = "Probre Documentation"
-site_url = "https://galenseilis.github.io/Pregex/"
+site_url = "https://galenseilis.github.io/Probre/"
 site_description = "A beginner-to-end guide to Probre: probabilistic models from regular expressions."
 site_author = "Probre contributors"
 copyright = "&copy; 2026 Probre contributors"
 docs_dir = "docs"
 site_dir = "site"
 
-repo_url = "https://github.com/galenseilis/Pregex"
-repo_name = "galenseilis/Pregex"
+repo_url = "https://github.com/galenseilis/Probre"
+repo_name = "galenseilis/Probre"
 edit_uri = "edit/main/docs/"
 
 nav = [

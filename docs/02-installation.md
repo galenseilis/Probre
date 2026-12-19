@@ -15,7 +15,7 @@ If these commands fail, install Rust from <https://rustup.rs>.
 ## Option A: Use the CLI from a checkout
 
 ```bash
-git clone https://github.com/galenseilis/Pregex.git
+git clone https://github.com/galenseilis/Probre.git
 cd Probre
 cargo build --release
 ```

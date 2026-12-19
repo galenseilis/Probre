@@ -4,7 +4,7 @@ Welcome. This is a complete, start-to-finish guide to Probre. You do **not** nee
 a background in probability, machine learning, or formal language theory. We
 start from everyday intuitions and build up gradually.
 
-The hosted version lives at <https://galenseilis.github.io/Pregex/>. To preview
+The hosted version lives at <https://galenseilis.github.io/Probre/>. To preview
 or rebuild it locally with [Zensical](https://zensical.org/), run `zensical serve`
 or `zensical build` from the repository root.
 
@@ -88,6 +88,6 @@ shown in the tutorials.
 
 ## Quick links
 
-- [Main README](https://github.com/galenseilis/Pregex#readme)
-- [Roadmap](https://github.com/galenseilis/Pregex/blob/main/ROADMAP.md)
-- [Runnable examples](https://github.com/galenseilis/Pregex/tree/main/examples)
+- [Main README](https://github.com/galenseilis/Probre#readme)
+- [Roadmap](https://github.com/galenseilis/Probre/blob/main/ROADMAP.md)
+- [Runnable examples](https://github.com/galenseilis/Probre/tree/main/examples)

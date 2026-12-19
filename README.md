@@ -10,7 +10,7 @@ from example strings.
 
 New to Probre? There is a complete beginner-to-end curriculum in
 [`docs/`](docs/README.md), also published at
-[galenseilis.github.io/Probre](https://galenseilis.github.io/Pregex/).
+[galenseilis.github.io/Probre](https://galenseilis.github.io/Probre/).
 No math or machine-learning background required.
 
 | If you want to… | Read |

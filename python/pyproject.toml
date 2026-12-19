@@ -26,10 +26,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/galenseilis/Pregex"
-Documentation = "https://galenseilis.github.io/Pregex/"
-Repository = "https://github.com/galenseilis/Pregex"
-Issues = "https://github.com/galenseilis/Pregex/issues"
+Homepage = "https://github.com/galenseilis/Probre"
+Documentation = "https://galenseilis.github.io/Probre/"
+Repository = "https://github.com/galenseilis/Probre"
+Issues = "https://github.com/galenseilis/Probre/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/probre"]
