@@ -284,6 +284,14 @@ fn child_roots(node: &Node, id: usize) -> Vec<usize> {
     roots
 }
 
+fn escape_dot(s: &str) -> String {
+    s.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n")
+}
+
+fn escape_mermaid(s: &str) -> String {
+    s.replace('"', "'").replace('<', "&lt;").replace('>', "&gt;").replace('|', "/")
+}
+
 fn after_subtree(node: &Node, id: usize) -> usize {
     match node {
         Node::Sequence(parts) | Node::Alternation(parts) => {
@@ -350,6 +358,39 @@ impl Pfa {
         })
     }
 
+
+    /// Render the compiled PFA as a Graphviz DOT graph.
+    ///
+    /// Edge labels show emitted character (or epsilon) and learned probability.
+    /// Render with: `dot -Tsvg pfa.dot -o pfa.svg`.
+    pub fn to_dot(&self) -> String {
+        let mut out = String::from("digraph probre_pfa {\n  rankdir=LR;\n  node [shape=circle, fontname=\"Helvetica\"];\n");
+        out.push_str(&format!("  n{} [shape=point];\n", "start"));
+        out.push_str(&format!("  n{} [shape=doublecircle];\n", self.graph.accept));
+        out.push_str(&format!("  nstart -> n{};\n", self.graph.start));
+        for e in &self.graph.edges {
+            let emit = match e.emission { Some(c) => format!("{c:?}"), None => "ε".to_string() };
+            let prob = e.param.map(|(g,k)| self.graph.groups[g].weights[k]).unwrap_or(1.0);
+            let label = format!("{emit} / {prob:.3}");
+            out.push_str(&format!("  n{} -> n{} [label=\"{}\"];\n", e.from, e.to, escape_dot(&label)));
+        }
+        out.push_str("}\n");
+        out
+    }
+
+    /// Render the compiled PFA as a Mermaid flowchart.
+    pub fn to_mermaid(&self) -> String {
+        let mut out = String::from("flowchart LR\n");
+        out.push_str(&format!("  n{}((start))\n", self.graph.start));
+        out.push_str(&format!("  n{}(((accept)))\n", self.graph.accept));
+        for e in &self.graph.edges {
+            let emit = match e.emission { Some(c) => format!("{c:?}"), None => "eps".to_string() };
+            let prob = e.param.map(|(g,k)| self.graph.groups[g].weights[k]).unwrap_or(1.0);
+            let label = escape_mermaid(&format!("{emit} / {prob:.3}"));
+            out.push_str(&format!("  n{} -->|\"{label}\"| n{}\n", e.from, e.to));
+        }
+        out
+    }
 
     /// Serialize the fitted PFA to pretty-printed JSON.
     pub fn to_json(&self) -> Result<String, ModelFileError> {

@@ -123,6 +123,7 @@ learned slot dependencies are still planned.
 - [x] API docs (`cargo doc`) and README examples
 - [x] Hosted documentation site: Zensical config (`zensical.toml`) plus GitHub Actions deployment to GitHub Pages (`.github/workflows/docs.yml`)
 - [x] Visual guide with model/regex/data-flow diagrams (`docs/19-visual-guide.md`)
+- [x] Visualization features: AST/PFA DOT+Mermaid export and learned-distribution text charts (`viz` CLI, `ast_dot/ast_mermaid/distribution_chart`, `Pfa::to_dot/to_mermaid`)
 - [x] CLI (`fit`, `score`, `sample`, `explain`, `parse`, `fields`, `induce`) with `--model ast|pfa|hybrid`
 - [x] Model save/load (`fit --save`, `score/sample --load`) via versioned JSON (all three backends)
 - [ ] Python wrapper package (later)

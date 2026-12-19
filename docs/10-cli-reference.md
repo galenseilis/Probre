@@ -185,6 +185,31 @@ probre induce --examples codes.txt --inductor grex --model pfa --save m.json
 probre induce --examples codes.txt --pattern '^[A-Z]{2}-\d{2}$'
 ```
 
+## `viz`
+
+Render a visualization of the regex template or a learned model.
+
+```bash
+probre viz --pattern '(cat|dog)' --format dot
+probre viz --pattern '(cat|dog)' --format mermaid
+probre viz --pattern '(cat|dog)' --examples ex.txt --model ast --format chart
+probre viz --pattern '[A-Z]{2}-[0-9]{3}' --model pfa --format dot
+probre viz --load model.json --model ast --format mermaid
+```
+
+| Option | Meaning |
+|--------|---------|
+| `--format <dot\|mermaid\|chart>` | Output format (default: `dot`) |
+| `--model <ast\|pfa>` | Which structure to visualize (default: `ast`) |
+| `--examples <FILE>` | Fit before charting learned distributions (required for `chart`) |
+| `--load <FILE>` | Visualize a saved model |
+
+Formats:
+
+- `dot` — Graphviz DOT graph (pipe to `dot -Tsvg` / `dot -Tpng`)
+- `mermaid` — Mermaid flowchart text (paste into docs or Mermaid Live)
+- `chart` — text bar chart of learned distributions (AST/PFA)
+
 ## Exit codes
 
 | Code | Meaning |

@@ -29,7 +29,8 @@ Usage:\n\
   probre explain --pattern <REGEX> [--examples <FILE>] --string <STRING>\n\
   probre parse   --pattern <REGEX>\n\
   probre fields  --pattern <REGEX> [--examples <FILE>] --string <STRING>\n\
-  probre induce  --examples <FILE> [--inductor <grex|rexpy|none>] [--model <ast|pfa|hybrid>] [--save <FILE>]\n\n\
+  probre induce  --examples <FILE> [--inductor <grex|rexpy|none>] [--model <ast|pfa|hybrid>] [--save <FILE>]\n\
+  probre viz     [--pattern <REGEX> | --load <FILE>] [--examples <FILE>] [--model <ast|pfa>] [--format <dot|mermaid|chart>]\n\n\
 Options:\n\
   --pattern <REGEX>     Regex template (required)\n\
   --examples <FILE>     Training examples, one per line (`-` for stdin)\n\
@@ -57,7 +58,9 @@ Examples:\n\
   probre sample --pattern '[A-Z]{2}-[0-9]{2}' --examples ex.txt -n 5\n\
   probre explain --pattern '(cat|dog)' --examples ex.txt --string cat\n\
   probre induce --examples ex.txt --inductor grex\n\
-  probre induce --examples ex.txt --pattern '^[A-Z]{2}-\\d{2}$' --model pfa --save model.json"
+  probre induce --examples ex.txt --pattern '^[A-Z]{2}-\\d{2}$' --model pfa --save model.json\n\
+  probre viz --pattern '[A-Z]{2}-[0-9]{3}' --format dot\n\
+  probre viz --pattern '(cat|dog)' --examples ex.txt --model ast --format chart"
 }
 
 fn main() {
@@ -76,6 +79,7 @@ fn main() {
         "parse" => cmd_parse(rest),
         "fields" => cmd_fields(rest),
         "induce" => cmd_induce(rest),
+        "viz" => cmd_viz(rest),
         _ => {
             eprintln!("unknown command: {cmd}\n\n{}", usage());
             process::exit(2);
@@ -472,6 +476,89 @@ fn cmd_induce(args: &[String]) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+fn cmd_viz(args: &[String]) -> Result<(), String> {
+    let format = flag_value(args, "--format").unwrap_or("dot");
+    let backend = match flag_value(args, "--model") {
+        Some("ast") | None => Backend::Ast,
+        Some("pfa") => Backend::Pfa,
+        Some("hybrid") => return Err("viz does not support the hybrid backend (use ast or pfa)".to_string()),
+        Some(other) => return Err(format!("unknown --model {other:?} (expected ast or pfa)")),
+    };
+
+    if flag_value(args, "--load").is_some() {
+        let loaded = load_model(args)?;
+        return emit_viz_loaded(&loaded, format);
+    }
+
+    let pattern = flag_value(args, "--pattern").ok_or("--pattern (or --load) is required")?;
+    let examples = example_strings(args)?;
+    let refs: Vec<&str> = examples.iter().map(|s| s.as_str()).collect();
+
+    match backend {
+        Backend::Ast => {
+            let mut model = ProbabilisticRegex::new(pattern).map_err(|e| e.to_string())?;
+            if !refs.is_empty() { model.fit_strs(&refs); }
+            match format {
+                "dot" => println!("{}", model.ast_dot()),
+                "mermaid" => println!("{}", model.ast_mermaid()),
+                "chart" => {
+                    if refs.is_empty() { return Err("--examples is required for --format chart".to_string()); }
+                    print!("{}", model.distribution_chart());
+                }
+                other => return Err(format!("unknown --format {other:?} (expected dot, mermaid, or chart)")),
+            }
+        }
+        Backend::Pfa => {
+            let mut model = Pfa::new(pattern).map_err(|e| e.to_string())?;
+            if !refs.is_empty() { model.fit(&refs); }
+            match format {
+                "dot" => println!("{}", model.to_dot()),
+                "mermaid" => println!("{}", model.to_mermaid()),
+                "chart" => {
+                    if refs.is_empty() { return Err("--examples is required for --format chart".to_string()); }
+                    for p in model.param_summary() {
+                        println!("{} node {}", p.kind, p.node);
+                        for (k,v) in &p.values {
+                            let width = (v.clamp(0.0,1.0) * 30.0).round() as usize;
+                            println!("  {:>10} {:>6.3} {}", k, v, "#".repeat(width));
+                        }
+                    }
+                }
+                other => return Err(format!("unknown --format {other:?} (expected dot, mermaid, or chart)")),
+            }
+        }
+        Backend::Hybrid => unreachable!(),
+    }
+    Ok(())
+}
+
+fn emit_viz_loaded(model: &LoadedModel, format: &str) -> Result<(), String> {
+    match model {
+        LoadedModel::Ast(m) => match format {
+            "dot" => { println!("{}", m.ast_dot()); Ok(()) }
+            "mermaid" => { println!("{}", m.ast_mermaid()); Ok(()) }
+            "chart" => { print!("{}", m.distribution_chart()); Ok(()) }
+            other => Err(format!("unknown --format {other:?} (expected dot, mermaid, or chart)")),
+        },
+        LoadedModel::Pfa(m) => match format {
+            "dot" => { println!("{}", m.to_dot()); Ok(()) }
+            "mermaid" => { println!("{}", m.to_mermaid()); Ok(()) }
+            "chart" => {
+                for p in m.param_summary() {
+                    println!("{} node {}", p.kind, p.node);
+                    for (k,v) in &p.values {
+                        let width = (v.clamp(0.0,1.0) * 30.0).round() as usize;
+                        println!("  {:>10} {:>6.3} {}", k, v, "#".repeat(width));
+                    }
+                }
+                Ok(())
+            }
+            other => Err(format!("unknown --format {other:?} (expected dot, mermaid, or chart)")),
+        },
+        LoadedModel::Hybrid(_) => Err("viz does not support hybrid models".to_string()),
+    }
 }
 
 fn cmd_parse(args: &[String]) -> Result<(), String> {

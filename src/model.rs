@@ -226,6 +226,11 @@ fn smooth_probs_usize(counts: &BTreeMap<usize, f64>, keys: &[usize], alpha: f64)
     for &k in keys { out.insert(k, (counts.get(&k).copied().unwrap_or(0.0) + alpha) / total); }
     out
 }
+fn bar(p: f64) -> String {
+    let width = (p.clamp(0.0, 1.0) * 30.0).round() as usize;
+    "#".repeat(width)
+}
+
 fn smooth_probs_char(counts: &BTreeMap<char, f64>, keys: &[char], alpha: f64) -> BTreeMap<char, f64> {
     let total: f64 = keys.iter().map(|k| counts.get(k).copied().unwrap_or(0.0)).sum::<f64>() + alpha * keys.len() as f64;
     let mut out = BTreeMap::new();
@@ -557,6 +562,54 @@ impl ProbabilisticRegex {
     /// ```
     pub fn derivation_count(&self, s: &str) -> usize {
         self.all_derivations_full(s).len()
+    }
+
+    /// Render the parsed regex AST as a Graphviz DOT graph.
+    pub fn ast_dot(&self) -> String {
+        self.nodes.first().map(|n| n.to_dot()).unwrap_or_else(|| "digraph probre_ast {}".to_string())
+    }
+
+    /// Render the parsed regex AST as a Mermaid flowchart.
+    pub fn ast_mermaid(&self) -> String {
+        self.nodes.first().map(|n| n.to_mermaid()).unwrap_or_else(|| "flowchart TD\n".to_string())
+    }
+
+    /// Render learned distributions as a simple text bar chart.
+    pub fn distribution_chart(&self) -> String {
+        let mut out = String::new();
+        for (id, n) in self.nodes.iter().enumerate() {
+            let p = &self.params[id];
+            match n {
+                Node::Alternation(opts) => {
+                    out.push_str(&format!("node {id} alternation ({} options)\n", opts.len()));
+                    for i in 0..opts.len() {
+                        let prob = p.alt.get(&i).copied().unwrap_or(0.0);
+                        out.push_str(&format!("  alt[{i}] {prob:>6.3} {}\n", bar(prob)));
+                    }
+                }
+                Node::Repeat { min, max, .. } => {
+                    let hi = max.unwrap_or(self.unbounded_cap).min(self.unbounded_cap);
+                    out.push_str(&format!("node {id} repeat [{min}, {}]\n", max.map(|v| v.to_string()).unwrap_or_else(|| "*".into())));
+                    for i in *min..=hi {
+                        let prob = p.repeat.get(&i).copied().unwrap_or(0.0);
+                        out.push_str(&format!("  {i:>3} {prob:>6.3} {}\n", bar(prob)));
+                    }
+                }
+                Node::CharClass { .. } | Node::AnyChar => {
+                    let name = match n { Node::AnyChar => ".".to_string(), Node::CharClass { label, .. } => label.clone(), _ => String::new() };
+                    out.push_str(&format!("node {id} class {name}\n"));
+                    let mut items: Vec<_> = p.chars.iter().collect();
+                    items.sort_by(|a,b| b.1.partial_cmp(a.1).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.0.cmp(b.0)));
+                    for (ch, prob) in items.into_iter().take(20) {
+                        let shown = if ch.is_whitespace() { format!("{ch:?}") } else { ch.to_string() };
+                        out.push_str(&format!("  {shown:>4} {prob:>6.3} {}\n", bar(*prob)));
+                    }
+                    if p.chars.len() > 20 { out.push_str(&format!("  ... ({} more)\n", p.chars.len() - 20)); }
+                }
+                _ => {}
+            }
+        }
+        out
     }
 
     /// Extract named-group fields from a matching string.

@@ -203,6 +203,11 @@ cargo run -- induce --examples examples.txt --pattern '^[A-Z]{2}-\d{2}$'
 
 # Inspect the parsed AST
 cargo run -- parse --pattern '[A-Z]{2}-[0-9]{2}'
+
+# Visualize the regex AST / PFA / learned distributions
+cargo run -- viz --pattern '(cat|dog)' --format dot
+cargo run -- viz --pattern '(cat|dog)' --examples examples.txt --model ast --format chart
+cargo run -- viz --pattern '[A-Z]{2}-[0-9]{3}' --model pfa --format mermaid
 ```
 
 `--examples`, `--strings`, `--load`, and `--save` use file paths; `--examples -` and `--strings -` read stdin.
