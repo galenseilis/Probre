@@ -1,0 +1,24 @@
+[package]
+name = "pregex"
+version = "0.1.0"
+edition = "2021"
+description = "Probabilistic models from regular expressions"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/example/pregex"
+
+[lib]
+name = "pregex"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pregex"
+path = "src/main.rs"
+
+[dependencies]
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+rand = "0.8"
