@@ -1,16 +1,16 @@
 # 4. Regex templates
 
-Pregex uses regular expressions as *templates*. This chapter teaches the exact
-subset Pregex understands. If you're new to regexes, read from the top; if you
+Probre uses regular expressions as *templates*. This chapter teaches the exact
+subset Probre understands. If you're new to regexes, read from the top; if you
 know regexes, skim the table and note the limitations.
 
 ## What a template means here
 
-A template is a description of a *whole string*. Pregex always tries to match
+A template is a description of a *whole string*. Probre always tries to match
 the entire input — it does not search for a substring the way `grep` does.
 Anchors `^` and `$` are accepted but optional; they don't change anything.
 
-When a string does not fit the template, Pregex assigns it probability zero
+When a string does not fit the template, Probre assigns it probability zero
 (unless you use the [hybrid model](08-backends.md)).
 
 ## The building blocks
@@ -41,7 +41,7 @@ Special characters must be escaped with a backslash:
 c.t        matches "cat", "cot", "c-t", ...
 ```
 
-Pregex learns a distribution over the characters actually observed in that
+Probre learns a distribution over the characters actually observed in that
 position.
 
 ### Character classes
@@ -67,7 +67,7 @@ Example:
 [A-Z]{2}-\d{3}    "AB-123", "ZZ-000", ...
 ```
 
-Pregex learns how often each character in a class occurs. With uniform priors
+Probre learns how often each character in a class occurs. With uniform priors
 and no data, all characters are equally likely.
 
 ### Groups
@@ -105,7 +105,7 @@ Alternation has the lowest precedence. Use groups to control scope:
 
 ```text
 ^cat|dog$   // in a search engine this means "starts with cat" OR "ends with dog"
-(cat|dog)   // in Pregex this cleanly means "cat" or "dog" as a whole string
+(cat|dog)   // in Probre this cleanly means "cat" or "dog" as a whole string
 ```
 
 ### Quantifiers
@@ -121,21 +121,21 @@ Quantifiers say how many times the preceding item may repeat.
 | `{m,n}` | between `m` and `n` | `\d{2,4}` → `12`, `123`, `1234` |
 | `{m,}` | at least `m` | `a{2,}` → `aa`, `aaa`, ... |
 
-Pregex learns a *distribution over repeat counts*. If you train on `a`,
+Probre learns a *distribution over repeat counts*. If you train on `a`,
 `aa`, `aa`, `aaa`, then `aa` will be most likely.
 
 > **Unbounded repeats** (`*`, `+`, `{m,}`) have no natural maximum, but a
-> computer model must. Pregex caps them at 32 by default. See
+> computer model must. Probre caps them at 32 by default. See
 > [Configuration & tuning](12-configuration-and-tuning.md).
 
 ### Anchors
 
-`^` (start) and `$` (end) are accepted but ignored — Pregex always matches the
+`^` (start) and `$` (end) are accepted but ignored — Probre always matches the
 whole string. They are useful when copying patterns from other tools.
 
 ## What is *not* supported
 
-Pregex deliberately stays within a tractable subset. Unsupported constructs
+Probre deliberately stays within a tractable subset. Unsupported constructs
 produce a parse error:
 
 - Backreferences (`\1`, `(?P=name)`)
@@ -169,7 +169,7 @@ Before moving on, try these with `cargo run -- parse --pattern '...'`:
 3. `(?P<user>[a-z]+)@(?P<domain>[a-z]+)\.[a-z]{2,3}`
 
 The `parse` command prints the internal AST, which is a great way to see how
-Pregex interprets your template.
+Probre interprets your template.
 
 ## Next steps
 

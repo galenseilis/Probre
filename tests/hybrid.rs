@@ -1,4 +1,4 @@
-use pregex::{fit_hybrid, HybridModel, Pfa, Vomm};
+use probre::{fit_hybrid, HybridModel, Pfa, Vomm};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

@@ -1,4 +1,4 @@
-use pregex::{fit, DerivationEventKind, ProbabilisticRegex};
+use probre::{fit, DerivationEventKind, ProbabilisticRegex};
 
 fn approx(a: f64, b: f64, tol: f64) -> bool {
     (a - b).abs() <= tol

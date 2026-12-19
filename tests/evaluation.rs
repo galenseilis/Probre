@@ -4,7 +4,7 @@
 //! near-misses with `-inf`, while the VOMM fallback and the hybrid mixture give
 //! them finite scores. No randomness or external data is involved.
 
-use pregex::{fit, fit_hybrid, Vomm};
+use probre::{fit, fit_hybrid, Vomm};
 
 const PATTERN: &str = "[A-Z]{2}-[0-9]{3}";
 

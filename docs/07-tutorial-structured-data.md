@@ -24,15 +24,15 @@ Use named groups `(?P<name>...)`:
 (?P<region>[A-Z]{2})-(?P<year>[0-9]{4})-(?P<seq>[0-9]{4})
 ```
 
-Named groups don't change which strings are valid; they let Pregex tell you
+Named groups don't change which strings are valid; they let Probre tell you
 which substring belongs to which field.
 
 ## Step 2: Fit and extract fields from Rust
 
-Create a Cargo project with `pregex` and `rand` dependencies, then:
+Create a Cargo project with `probre` and `rand` dependencies, then:
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let examples = [
@@ -110,7 +110,7 @@ variable. It is simpler and more interpretable when the fields really are
 independent.
 
 ```rust
-use pregex::fit_slot;
+use probre::fit_slot;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let examples = [

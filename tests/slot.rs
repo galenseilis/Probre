@@ -1,6 +1,6 @@
 //! Integration tests for the slot-factorized template model (Track B).
 
-use pregex::{fit_slot, ModelFileError, SlotExplanation, SlotModel};
+use probre::{fit_slot, ModelFileError, SlotExplanation, SlotModel};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

@@ -1,4 +1,4 @@
-use pregex::{fit, fit_pfa, ModelFileError, Pfa, ProbabilisticRegex};
+use probre::{fit, fit_pfa, ModelFileError, Pfa, ProbabilisticRegex};
 
 fn close(a: f64, b: f64) -> bool {
     if a.is_infinite() || b.is_infinite() {

@@ -6,8 +6,8 @@
 //! Run with:
 //!   cargo run --example benchmark
 
-use pregex::model::DEFAULT_UNBOUNDED_CAP;
-use pregex::{HybridModel, Pfa, ProbabilisticRegex};
+use probre::model::DEFAULT_UNBOUNDED_CAP;
+use probre::{HybridModel, Pfa, ProbabilisticRegex};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 use std::hint::black_box;

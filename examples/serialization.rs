@@ -3,7 +3,7 @@
 //! Run with:
 //!   cargo run --example serialization
 
-use pregex::{fit, fit_pfa, Pfa, ProbabilisticRegex};
+use probre::{fit, fit_pfa, Pfa, ProbabilisticRegex};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // AST backend

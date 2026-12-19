@@ -33,7 +33,7 @@
 //! # Examples
 //!
 //! ```
-//! use pregex::fit_slot;
+//! use probre::fit_slot;
 //!
 //! let model = fit_slot(
 //!     "(?P<prefix>[A-Z]{2})-(?P<serial>[0-9]{3})",
@@ -52,7 +52,7 @@
 //! ```
 
 use crate::ast::Node;
-use crate::model::{FitStats, ModelFileError, PregexError, ProbabilisticRegex};
+use crate::model::{FitStats, ModelFileError, ProbreError, ProbabilisticRegex};
 use crate::parser::parse;
 use rand::distributions::{Distribution, WeightedIndex};
 use rand::Rng;
@@ -77,7 +77,7 @@ const UNSEEN_FLOOR: f64 = 1e-12;
 /// # Examples
 ///
 /// ```
-/// use pregex::fit_slot;
+/// use probre::fit_slot;
 ///
 /// let model = fit_slot("(?P<kind>[ab])", &["a", "a", "b"]).unwrap();
 /// let slot = &model.slots()[0];
@@ -118,7 +118,7 @@ impl Slot {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "a", "b"]).unwrap();
     /// let slot = &model.slots()[0];
@@ -134,7 +134,7 @@ impl Slot {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "b"]).unwrap();
     /// let slot = &model.slots()[0];
@@ -147,7 +147,7 @@ impl Slot {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a"]).unwrap();
     /// let slot = &model.slots()[0];
@@ -162,7 +162,7 @@ impl Slot {
 /// # Examples
 ///
 /// ```
-/// use pregex::fit_slot;
+/// use probre::fit_slot;
 ///
 /// let model = fit_slot("(?P<x>[ab])", &["a", "a", "b"]).unwrap();
 /// let ex = model.explain("a");
@@ -194,7 +194,7 @@ pub struct SlotContribution {
 /// # Examples
 ///
 /// ```
-/// use pregex::fit_slot;
+/// use probre::fit_slot;
 ///
 /// let model = fit_slot("(?P<a>[ab])-(?P<n>[0-9])", &["a-1", "b-1"]).unwrap();
 /// let ex = model.explain("a-1");
@@ -241,7 +241,7 @@ enum TemplatePart {
 /// # Examples
 ///
 /// ```
-/// use pregex::SlotModel;
+/// use probre::SlotModel;
 ///
 /// let mut model = SlotModel::new("(?P<x>[ab])", &["a", "a", "b"]).unwrap();
 /// assert!(model.prob("a") > model.prob("b"));
@@ -287,18 +287,18 @@ impl SlotModel {
     ///
     /// # Errors
     ///
-    /// Returns [`PregexError::Parse`] if the pattern is invalid/unsupported.
+    /// Returns [`ProbreError::Parse`] if the pattern is invalid/unsupported.
     ///
     /// # Examples
     ///
     /// ```
-    /// use pregex::SlotModel;
+    /// use probre::SlotModel;
     ///
     /// let model = SlotModel::new("(?P<k>[ab])-(?P<v>[0-9])", &["a-1", "b-2"]).unwrap();
     /// assert_eq!(model.slot_names().len(), 2);
     /// assert!(model.prob("a-1") > 0.0);
     /// ```
-    pub fn new(pattern: &str, strings: &[&str]) -> Result<Self, PregexError> {
+    pub fn new(pattern: &str, strings: &[&str]) -> Result<Self, ProbreError> {
         Self::with_config(pattern, strings, 1.0)
     }
 
@@ -310,19 +310,19 @@ impl SlotModel {
     ///
     /// # Errors
     ///
-    /// Returns [`PregexError::Parse`] if the pattern is invalid/unsupported.
+    /// Returns [`ProbreError::Parse`] if the pattern is invalid/unsupported.
     ///
     /// # Examples
     ///
     /// ```
-    /// use pregex::SlotModel;
+    /// use probre::SlotModel;
     ///
     /// let model = SlotModel::with_config(
     ///     "(?P<k>[ab])", &["a", "a", "b"], 0.5,
     /// ).unwrap();
     /// assert!(model.slots()[0].unseen_prob > 0.0);
     /// ```
-    pub fn with_config(pattern: &str, strings: &[&str], alpha: f64) -> Result<Self, PregexError> {
+    pub fn with_config(pattern: &str, strings: &[&str], alpha: f64) -> Result<Self, ProbreError> {
         let ast = parse(pattern)?;
         let names = group_names(&ast);
         let mut template = Vec::new();
@@ -350,7 +350,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let mut model = fit_slot("(?P<x>[ab])", &["a", "b"]).unwrap();
     /// assert_eq!(model.stats.n_matched, 2);
@@ -395,7 +395,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<a>[A-Z])-(?P<b>[0-9])", &["A-1"]).unwrap();
     /// assert_eq!(model.slot_names(), vec!["a".to_string(), "b".to_string()]);
@@ -409,7 +409,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "b"]).unwrap();
     /// assert_eq!(model.slots().len(), 1);
@@ -425,7 +425,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "a", "b"]).unwrap();
     /// assert!(model.log_prob("a") > model.log_prob("b"));
@@ -451,7 +451,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "a", "b"]).unwrap();
     /// assert!(model.prob("a") > 0.0);
@@ -470,7 +470,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     ///
     /// let model = fit_slot("(?P<a>[ab])-(?P<n>[0-9])", &["a-1", "a-2", "b-1"]).unwrap();
     /// let ex = model.explain("b-1");
@@ -541,7 +541,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit_slot;
+    /// use probre::fit_slot;
     /// use rand::{rngs::StdRng, SeedableRng};
     ///
     /// let model = fit_slot("(?P<a>[A-Z]{2})-(?P<b>[0-9]{2})", &["AB-12", "CD-34"]).unwrap();
@@ -581,7 +581,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::{fit_slot, SlotModel};
+    /// use probre::{fit_slot, SlotModel};
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "b"]).unwrap();
     /// let json = model.to_json().unwrap();
@@ -616,7 +616,7 @@ impl SlotModel {
     /// # Examples
     ///
     /// ```
-    /// use pregex::{fit_slot, ModelFileError, SlotModel};
+    /// use probre::{fit_slot, ModelFileError, SlotModel};
     ///
     /// let model = fit_slot("(?P<x>[ab])", &["a", "b"]).unwrap();
     /// let json = model.to_json().unwrap();
@@ -697,18 +697,18 @@ impl SlotModel {
 ///
 /// # Errors
 ///
-/// Returns [`PregexError::Parse`] if the pattern is invalid/unsupported.
+/// Returns [`ProbreError::Parse`] if the pattern is invalid/unsupported.
 ///
 /// # Examples
 ///
 /// ```
-/// use pregex::fit_slot;
+/// use probre::fit_slot;
 ///
 /// let model = fit_slot("(?P<kind>[ab])-(?P<n>[0-9])", &["a-1", "b-2"]).unwrap();
 /// assert!(model.prob("a-1") > 0.0);
 /// assert_eq!(model.log_prob("a-x"), f64::NEG_INFINITY);
 /// ```
-pub fn fit_slot(pattern: &str, strings: &[&str]) -> Result<SlotModel, PregexError> {
+pub fn fit_slot(pattern: &str, strings: &[&str]) -> Result<SlotModel, ProbreError> {
     SlotModel::new(pattern, strings)
 }
 

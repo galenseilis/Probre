@@ -1,6 +1,6 @@
-use pregex::model::DEFAULT_UNBOUNDED_CAP;
-use pregex::inductor::{GrexInductor, RexpyInductor};
-use pregex::{fit_hybrid, induce_pattern, normalize, HybridModel, Pfa, ProbabilisticRegex};
+use probre::model::DEFAULT_UNBOUNDED_CAP;
+use probre::inductor::{GrexInductor, RexpyInductor};
+use probre::{fit_hybrid, induce_pattern, normalize, HybridModel, Pfa, ProbabilisticRegex};
 use rand::SeedableRng;
 use std::env;
 use std::fs;
@@ -21,15 +21,15 @@ enum LoadedModel {
 }
 
 fn usage() -> &'static str {
-    "pregex - probabilistic models from regular expressions\n\n\
+    "probre - probabilistic models from regular expressions\n\n\
 Usage:\n\
-  pregex fit     --pattern <REGEX> --examples <FILE> [--model <ast|pfa|hybrid>] [--save <FILE>]\n\
-  pregex score   [--pattern <REGEX> | --load <FILE>] [--examples <FILE>] [--strings <FILE>] [--model <ast|pfa|hybrid>] [<STRING>...]\n\
-  pregex sample  [--pattern <REGEX> | --load <FILE>] [--examples <FILE>] [--model <ast|pfa|hybrid>] [-n <N>] [--seed <SEED>]\n\
-  pregex explain --pattern <REGEX> [--examples <FILE>] --string <STRING>\n\
-  pregex parse   --pattern <REGEX>\n\
-  pregex fields  --pattern <REGEX> [--examples <FILE>] --string <STRING>\n\
-  pregex induce  --examples <FILE> [--inductor <grex|rexpy|none>] [--model <ast|pfa|hybrid>] [--save <FILE>]\n\n\
+  probre fit     --pattern <REGEX> --examples <FILE> [--model <ast|pfa|hybrid>] [--save <FILE>]\n\
+  probre score   [--pattern <REGEX> | --load <FILE>] [--examples <FILE>] [--strings <FILE>] [--model <ast|pfa|hybrid>] [<STRING>...]\n\
+  probre sample  [--pattern <REGEX> | --load <FILE>] [--examples <FILE>] [--model <ast|pfa|hybrid>] [-n <N>] [--seed <SEED>]\n\
+  probre explain --pattern <REGEX> [--examples <FILE>] --string <STRING>\n\
+  probre parse   --pattern <REGEX>\n\
+  probre fields  --pattern <REGEX> [--examples <FILE>] --string <STRING>\n\
+  probre induce  --examples <FILE> [--inductor <grex|rexpy|none>] [--model <ast|pfa|hybrid>] [--save <FILE>]\n\n\
 Options:\n\
   --pattern <REGEX>     Regex template (required)\n\
   --examples <FILE>     Training examples, one per line (`-` for stdin)\n\
@@ -50,14 +50,14 @@ Notes:\n\
   - The hybrid backend adds a VOMM fallback for non-matching strings.\n\
   - `induce` with --inductor grex/rexpy requires those external tools on PATH.\n\n\
 Examples:\n\
-  pregex fit --pattern '(cat|dog)' --examples ex.txt --model pfa\n\
-  pregex fit --pattern '[A-Z]{2}' --examples ex.txt --model hybrid --save hybrid.json\n\
-  pregex score --pattern '(cat|dog)' --examples ex.txt cat dog bird\n\
-  pregex score --pattern '[A-Z]{2}' --examples ex.txt --model pfa AB ZZ ab\n\
-  pregex sample --pattern '[A-Z]{2}-[0-9]{2}' --examples ex.txt -n 5\n\
-  pregex explain --pattern '(cat|dog)' --examples ex.txt --string cat\n\
-  pregex induce --examples ex.txt --inductor grex\n\
-  pregex induce --examples ex.txt --pattern '^[A-Z]{2}-\\d{2}$' --model pfa --save model.json"
+  probre fit --pattern '(cat|dog)' --examples ex.txt --model pfa\n\
+  probre fit --pattern '[A-Z]{2}' --examples ex.txt --model hybrid --save hybrid.json\n\
+  probre score --pattern '(cat|dog)' --examples ex.txt cat dog bird\n\
+  probre score --pattern '[A-Z]{2}' --examples ex.txt --model pfa AB ZZ ab\n\
+  probre sample --pattern '[A-Z]{2}-[0-9]{2}' --examples ex.txt -n 5\n\
+  probre explain --pattern '(cat|dog)' --examples ex.txt --string cat\n\
+  probre induce --examples ex.txt --inductor grex\n\
+  probre induce --examples ex.txt --pattern '^[A-Z]{2}-\\d{2}$' --model pfa --save model.json"
 }
 
 fn main() {
@@ -476,7 +476,7 @@ fn cmd_induce(args: &[String]) -> Result<(), String> {
 
 fn cmd_parse(args: &[String]) -> Result<(), String> {
     let pattern = flag_value(args, "--pattern").ok_or("--pattern is required")?;
-    let ast = pregex::parser::parse(pattern).map_err(|e| e.to_string())?;
+    let ast = probre::parser::parse(pattern).map_err(|e| e.to_string())?;
     println!("{ast:#?}");
     Ok(())
 }

@@ -30,8 +30,8 @@
 //! Run with:
 //!   cargo run --example evaluate
 
-use pregex::model::DEFAULT_UNBOUNDED_CAP;
-use pregex::{fit, HybridModel, Pfa, Vomm};
+use probre::model::DEFAULT_UNBOUNDED_CAP;
+use probre::{fit, HybridModel, Pfa, Vomm};
 
 const PATTERN: &str = "[A-Z]{2}-[0-9]{3}";
 const N_CLEAN: usize = 300;

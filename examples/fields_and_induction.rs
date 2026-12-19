@@ -3,7 +3,7 @@
 //! Run with:
 //!   cargo run --example fields_and_induction
 
-use pregex::{fit, normalize, ProbabilisticRegex};
+use probre::{fit, normalize, ProbabilisticRegex};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Named groups act as slots in a structured template.
@@ -31,7 +31,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     // Inductors often emit dialect-specific syntax. `normalize` maps common
-    // constructs into Pregex's supported subset.
+    // constructs into Probre's supported subset.
     println!("\nInductor output normalization:");
     for raw in [
         "^[A-Z]{2}-\\d{2}$",

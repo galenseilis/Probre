@@ -1,13 +1,13 @@
 //! Structured ID example: fit a regex template to observed IDs, then score and sample.
 //!
 //! This mirrors a common use case for regex inductors (grex/rexpy): you infer or
-//! write a template for structured strings, then Pregex learns which values are
+//! write a template for structured strings, then Probre learns which values are
 //! common.
 //!
 //! Run with:
 //!   cargo run --example structured_ids
 
-use pregex::fit;
+use probre::fit;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

@@ -7,7 +7,7 @@
 //! Run with:
 //!   cargo run --example hybrid_noise
 
-use pregex::fit_hybrid;
+use probre::fit_hybrid;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

@@ -8,7 +8,7 @@
 //! Run with:
 //!   cargo run --example anomaly_detection
 
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Imagine these are observed product codes from a system.

@@ -25,7 +25,7 @@ def is_reference_block(code: str) -> bool:
     """True for signature listings that are not meant to compile."""
     if re.search(r"^\s*pub (mod|struct|enum|trait|fn|use) ", code, re.M):
         return True
-    if "use pregex::{" in code:
+    if "use probre::{" in code:
         return True
     return False
 

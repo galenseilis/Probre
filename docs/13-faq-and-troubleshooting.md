@@ -2,7 +2,7 @@
 
 ## General
 
-### Is Pregex a regex engine?
+### Is Probre a regex engine?
 
 No. It uses a deliberately small, regular subset of regex syntax as a
 *template language*. It does not support backreferences, lookaround, or full
@@ -45,7 +45,7 @@ are likely. Compare *relative* scores, or use `log_prob()` differences.
 
 ### It says my strings were "unmatched". What now?
 
-Check the pattern against one example with `pregex parse` and `pregex score`.
+Check the pattern against one example with `probre parse` and `probre score`.
 Unmatched examples are ignored during fitting, so a high unmatched count means
 you're learning from less data than you think.
 
@@ -103,7 +103,7 @@ Python that has it installed.
 
 ### Normalization rejects my pattern
 
-The pattern uses a construct Pregex can't represent (lookaround,
+The pattern uses a construct Probre can't represent (lookaround,
 backreferences, Unicode properties). Simplify it, or expand it manually into
 the [supported subset](04-regex-templates.md).
 
@@ -122,7 +122,7 @@ omit `--model` or pass the matching backend.
 
 ### `invalid model file: unsupported version`
 
-The JSON was produced by an incompatible version of Pregex. Refit the model.
+The JSON was produced by an incompatible version of Probre. Refit the model.
 
 ### Can I edit the JSON by hand?
 
@@ -149,6 +149,6 @@ directly.
 ## Still stuck?
 
 1. Run `cargo test` to confirm the installation is healthy.
-2. Use `pregex parse --pattern ...` to inspect your template.
+2. Use `probre parse --pattern ...` to inspect your template.
 3. Reduce to the smallest failing example.
 4. Check the [glossary](14-glossary.md) for terminology.

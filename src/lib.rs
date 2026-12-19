@@ -1,8 +1,8 @@
-//! # Pregex
+//! # Probre
 //!
 //! Probabilistic models from regular expressions.
 //!
-//! Pregex treats a regular expression as a **structural template** over strings.
+//! Probre treats a regular expression as a **structural template** over strings.
 //! The regex determines *which* strings are possible, while learned parameters
 //! determine *how likely* each choice is (alternation branch, repetition count,
 //! character-class emission).
@@ -10,7 +10,7 @@
 //! ## Learning guide
 //!
 //! The repository contains a complete beginner-to-end curriculum in `docs/`,
-//! starting with `docs/01-what-is-pregex.md` and ending with the
+//! starting with `docs/01-what-is-probre.md` and ending with the
 //! `docs/16-cookbook.md` recipe collection. No probability or machine-learning
 //! background is assumed. Reference material (CLI, Rust API, glossary, and the
 //! mathematical appendix) is in the same directory.
@@ -43,7 +43,7 @@
 //! ## Quick example
 //!
 //! ```
-//! use pregex::fit;
+//! use probre::fit;
 //!
 //! let model = fit("(cat|dog)", &["cat", "cat", "dog"]).unwrap();
 //! assert!(model.prob("cat") > model.prob("dog"));
@@ -53,7 +53,7 @@
 //! ## PFA example
 //!
 //! ```
-//! use pregex::fit_pfa;
+//! use probre::fit_pfa;
 //!
 //! let pfa = fit_pfa("[ab]{2}", &["aa", "ab", "bb"]).unwrap();
 //! assert!(pfa.prob("aa") > 0.0);
@@ -63,7 +63,7 @@
 //! ## Hybrid model (regex + VOMM)
 //!
 //! ```
-//! use pregex::fit_hybrid;
+//! use probre::fit_hybrid;
 //!
 //! let model = fit_hybrid("[A-Z]{2}-[0-9]", &["AB-1", "CD-2"]).unwrap();
 //! // Regex assigns zero to non-matching strings; the mixture does not.
@@ -74,7 +74,7 @@
 //! ## Regex induction (optional)
 //!
 //! ```no_run
-//! use pregex::{GrexInductor, Inductor, induce_pattern};
+//! use probre::{GrexInductor, Inductor, induce_pattern};
 //!
 //! // Requires the `grex` executable on PATH.
 //! // let pattern = induce_pattern(&["AB-12", "CD-34"], &GrexInductor::default())?;
@@ -86,7 +86,7 @@
 //! All backends support versioned JSON snapshots:
 //!
 //! ```
-//! use pregex::{fit_pfa, Pfa};
+//! use probre::{fit_pfa, Pfa};
 //!
 //! let model = fit_pfa("[ab]", &["a", "a", "b"]).unwrap();
 //! let json = model.to_json().unwrap();
@@ -122,7 +122,7 @@ pub use inductor::{
 };
 pub use model::{
     fit, Derivation, DerivationEvent, DerivationEventKind, Explanation, ExplainEvent, FitStats,
-    ModelFileError, PregexError, ProbabilisticRegex,
+    ModelFileError, ProbreError, ProbabilisticRegex,
 };
 pub use parser::ParseError;
 pub use pfa::{fit_pfa, Pfa, PfaParamSummary};

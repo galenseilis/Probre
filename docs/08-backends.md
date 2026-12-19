@@ -1,6 +1,6 @@
 # 8. Backend selection guide
 
-Pregex has three modeling backends. They all accept the same kind of regex
+Probre has three modeling backends. They all accept the same kind of regex
 template and expose similar methods, but they make different trade-offs. This
 chapter helps you choose.
 
@@ -18,7 +18,7 @@ chapter helps you choose.
 ### AST backend
 
 The regex is turned into a tree. Every choice point (alternation, repeat,
-character class) gets a probability table. To score a string, Pregex walks the
+character class) gets a probability table. To score a string, Probre walks the
 tree along all matching paths and adds up the probabilities.
 
 - **Fitting**: count choices in the best parse of each training string.

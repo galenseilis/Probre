@@ -1,8 +1,8 @@
 # 16. Cookbook: common recipes
 
 Short, copy-pasteable solutions to frequent tasks. Each recipe assumes you have
-[installed](02-installation.md) Pregex and are running commands from the repository
-root (`cargo run -- ...`) or have the `pregex` binary on your `PATH`.
+[installed](02-installation.md) Probre and are running commands from the repository
+root (`cargo run -- ...`) or have the `probre` binary on your `PATH`.
 
 If you don't know which backend to use, start with [Backend selection](08-backends.md).
 
@@ -11,7 +11,7 @@ If you don't know which backend to use, start with [Backend selection](08-backen
 Put one string per line in `candidates.txt`, then:
 
 ```bash
-pregex score --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt \
+probre score --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt \
   --strings candidates.txt > scored.tsv
 ```
 
@@ -28,14 +28,14 @@ near-misses that should be ranked rather than rejected outright.
 ## Generate reproducible synthetic data
 
 ```bash
-pregex sample --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt \
+probre sample --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt \
   -n 100 --seed 42 > synthetic.txt
 ```
 
 The same seed always produces the same 100 strings. In Rust:
 
 ```rust
-use pregex::fit;
+use probre::fit;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 
@@ -52,7 +52,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ## Explain one string
 
 ```bash
-pregex explain --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt --string 'ZZ-999'
+probre explain --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt --string 'ZZ-999'
 ```
 
 The output lists every choice along the most likely derivation and its
@@ -63,8 +63,8 @@ probability. Low-probability events tell you what made the string unusual.
 ```bash
 PATTERN='[A-Z]{2}-[0-9]{3}'
 
-pregex score --pattern "$PATTERN" --examples train.txt --model ast   AB-1 ab-1
-pregex score --pattern "$PATTERN" --examples train.txt --model hybrid AB-1 ab-1
+probre score --pattern "$PATTERN" --examples train.txt --model ast   AB-1 ab-1
+probre score --pattern "$PATTERN" --examples train.txt --model hybrid AB-1 ab-1
 ```
 
 With `ast`, `ab-1` gets `-inf`. With `hybrid`, it gets a small but usable score.
@@ -73,7 +73,7 @@ See [Anomaly detection](06-tutorial-anomaly-detection.md).
 ## Extract structured fields
 
 ```bash
-pregex fields \
+probre fields \
   --pattern '(?P<region>[A-Z]{2})-(?P<seq>[0-9]{3})' \
   --string 'AB-123'
 ```
@@ -81,7 +81,7 @@ pregex fields \
 From Rust, use `extract_fields()`:
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit("(?P<region>[A-Z]{2})-(?P<seq>[0-9]{3})", &["AB-123"])?;
@@ -94,7 +94,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 For field-by-field scoring and rarity rankings, use the slot model:
 
 ```rust
-use pregex::fit_slot;
+use probre::fit_slot;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit_slot("(?P<region>[A-Z]{2})-(?P<seq>[0-9]{3})", &["AB-123", "CD-456"])?;
@@ -109,8 +109,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ## Train once, score many times (save/load)
 
 ```bash
-pregex fit --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt --save model.json
-pregex score --load model.json AB-123 ZZ-999
+probre fit --pattern '[A-Z]{2}-[0-9]{3}' --examples train.txt --save model.json
+probre score --load model.json AB-123 ZZ-999
 ```
 
 Loading a model does not require the pattern or the training file. The backend
@@ -119,7 +119,7 @@ is recorded in the JSON.
 From Rust:
 
 ```rust
-use pregex::ProbabilisticRegex;
+use probre::ProbabilisticRegex;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let json = std::fs::read_to_string("model.json")?;
@@ -132,7 +132,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ## Tune the hybrid weight on held-out data
 
 ```rust
-use pregex::fit_hybrid;
+use probre::fit_hybrid;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let train = ["AB-1", "CD-2", "EF-3"];
@@ -150,7 +150,7 @@ See [Configuration & tuning](12-configuration-and-tuning.md).
 ## Fast pretraining with Viterbi, then refine
 
 ```rust
-use pregex::Pfa;
+use probre::Pfa;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut pfa = Pfa::new("(cat|dog)")?;
@@ -172,10 +172,10 @@ then switch to Baum-Welch for the final model.
 
 ```bash
 # Requires grex on PATH
-pregex induce --examples train.txt --inductor grex --model pfa --save model.json
+probre induce --examples train.txt --inductor grex --model pfa --save model.json
 
 # No external tool: just normalize a pattern you wrote
-pregex induce --examples train.txt --pattern '^[A-Z]{2}-\d{2}$'
+probre induce --examples train.txt --pattern '^[A-Z]{2}-\d{2}$'
 ```
 
 See [Regex induction](09-inductors.md).
@@ -183,7 +183,7 @@ See [Regex induction](09-inductors.md).
 ## Inspect how a pattern was parsed
 
 ```bash
-pregex parse --pattern '(?P<kind>PRD|DEV)-(?P<seq>[0-9]{3})'
+probre parse --pattern '(?P<kind>PRD|DEV)-(?P<seq>[0-9]{3})'
 ```
 
 This is the fastest way to debug a template that rejects everything.
@@ -191,7 +191,7 @@ This is the fastest way to debug a template that rejects everything.
 ## Check the model's learned parameters
 
 ```bash
-pregex fit --pattern '(cat|dog)' --examples train.txt --model pfa
+probre fit --pattern '(cat|dog)' --examples train.txt --model pfa
 ```
 
 The output includes counts of states/edges and a summary such as

@@ -6,7 +6,7 @@
 
 /// A node in a parsed regex template.
 ///
-/// This enum intentionally represents only the regex subset supported by Pregex.
+/// This enum intentionally represents only the regex subset supported by Probre.
 /// Unsupported constructs (backreferences, lookaround, etc.) are rejected by the
 /// parser.
 use serde::{Deserialize, Serialize};

@@ -1,21 +1,21 @@
-# Pregex
+# Probre
 
 Probabilistic models from regular expressions.
 
-Pregex treats a regular expression as a **template** for string structure, then learns
+Probre treats a regular expression as a **template** for string structure, then learns
 probabilities over the template's choices (alternations, quantifiers, character classes)
 from example strings.
 
 ## 📚 Documentation — start here
 
-New to Pregex? There is a complete beginner-to-end curriculum in
+New to Probre? There is a complete beginner-to-end curriculum in
 [`docs/`](docs/README.md), also published at
-[galenseilis.github.io/Pregex](https://galenseilis.github.io/Pregex/).
+[galenseilis.github.io/Probre](https://galenseilis.github.io/Pregex/).
 No math or machine-learning background required.
 
 | If you want to… | Read |
 |-----------------|------|
-| Understand what this is for | [1. What is Pregex?](docs/01-what-is-pregex.md) |
+| Understand what this is for | [1. What is Probre?](docs/01-what-is-probre.md) |
 | Install and verify | [2. Installation](docs/02-installation.md) |
 | Build something in 5 minutes | [3. Your first model](docs/03-first-model.md) |
 | Learn the regex syntax | [4. Regex templates](docs/04-regex-templates.md) |
@@ -63,14 +63,14 @@ Implemented:
 - **Inductor adapters** for `grex` and `rexpy` with dialect normalization, plus "induce then model" helpers
 - Library API: `fit`, `fit_pfa`, `fit_hybrid`, `fit_slot`, `log_prob`, `prob`, `sample`, `explain`, `extract_fields`, `derivations`, `param_summary`
 - Versioned JSON serialization (`to_json` / `from_json`) and CLI `--save` / `--load` for the AST, PFA, and hybrid backends (slot models have library-level JSON)
-- CLI: `pregex fit|score|sample|explain|parse|fields|induce`
+- CLI: `probre fit|score|sample|explain|parse|fields|induce`
 
 ## Library (Rust)
 
 ### AST backend
 
 ```rust
-use pregex::fit;
+use probre::fit;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 
@@ -90,7 +90,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### PFA backend (Baum-Welch)
 
 ```rust
-use pregex::fit_pfa;
+use probre::fit_pfa;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit_pfa("[A-Z]{2}-[0-9]{2}", &["AB-12", "AB-34", "CD-99"])?;
@@ -107,7 +107,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Hybrid model (regex + VOMM fallback)
 
 ```rust
-use pregex::fit_hybrid;
+use probre::fit_hybrid;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit_hybrid("[A-Z]{2}-[0-9]", &["AB-1", "CD-2"])?;
@@ -125,7 +125,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Named-group field extraction
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit("(?P<prefix>[A-Z]{2})-(?P<num>[0-9]{3})", &["AB-123"])?;
@@ -139,7 +139,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Regex induction (optional external tools)
 
 ```rust,no_run
-use pregex::{GrexInductor, Inductor, induce_pattern};
+use probre::{GrexInductor, Inductor, induce_pattern};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Requires the `grex` executable on PATH.
@@ -152,7 +152,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Save / load models
 
 ```rust
-use pregex::{fit_pfa, Pfa};
+use probre::{fit_pfa, Pfa};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit_pfa("[ab]{2}", &["aa", "ab", "bb"])?;
@@ -275,11 +275,11 @@ Raw regexes from either tool can be used directly. Dedicated adapters are availa
 - `GrexInductor` shells out to the `grex` CLI.
 - `RexpyInductor` calls `python3 -m rexpy`.
 - `normalize()` maps common dialect constructs (anchors, `(?i)`, POSIX classes,
-  `(?<name>...)`) into Pregex's supported subset.
+  `(?<name>...)`) into Probre's supported subset.
 - `from_examples_ast/pfa/hybrid()` induce and fit in one call.
-- `pregex induce` exposes all of this from the CLI.
+- `probre induce` exposes all of this from the CLI.
 
-The external tools are optional; Pregex reports a clear error if they are not installed.
+The external tools are optional; Probre reports a clear error if they are not installed.
 
 ## Probabilistic model tracks
 

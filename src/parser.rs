@@ -1,4 +1,4 @@
-//! Regex parser for the subset supported by Pregex.
+//! Regex parser for the subset supported by Probre.
 //!
 //! The parser converts a regex pattern string into an [`Node`] AST. The AST is
 //! then used by [`crate::model::ProbabilisticRegex`] as a structural template.
@@ -273,7 +273,7 @@ impl Parser {
 /// # Examples
 ///
 /// ```
-/// use pregex::parser::parse;
+/// use probre::parser::parse;
 ///
 /// let ast = parse("[A-Z]{2}-[0-9]{2}").unwrap();
 /// assert!(format!("{ast:?}").contains("Sequence"));

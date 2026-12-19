@@ -1,6 +1,6 @@
-# Pregex Documentation
+# Probre Documentation
 
-Welcome. This is a complete, start-to-finish guide to Pregex. You do **not** need
+Welcome. This is a complete, start-to-finish guide to Probre. You do **not** need
 a background in probability, machine learning, or formal language theory. We
 start from everyday intuitions and build up gradually.
 
@@ -16,10 +16,10 @@ Read these in order. Each chapter builds on the previous one.
 
 | # | Chapter | What you'll learn | Time |
 |---|---------|-------------------|------|
-| 1 | [What is Pregex?](01-what-is-pregex.md) | The problem Pregex solves, in plain language | 5 min |
+| 1 | [What is Probre?](01-what-is-probre.md) | The problem Probre solves, in plain language | 5 min |
 | 2 | [Installation](02-installation.md) | Get the CLI and library running | 5 min |
 | 3 | [Your first model](03-first-model.md) | Fit, score, and sample with the CLI | 15 min |
-| 4 | [Regex templates](04-regex-templates.md) | The regex syntax Pregex understands | 15 min |
+| 4 | [Regex templates](04-regex-templates.md) | The regex syntax Probre understands | 15 min |
 | 5 | [Probabilities, gently](05-probabilities-explained.md) | What the numbers mean, no formulas required | 10 min |
 | 6 | [Tutorial: anomaly detection](06-tutorial-anomaly-detection.md) | A complete real-world workflow | 25 min |
 | 7 | [Tutorial: structured data](07-tutorial-structured-data.md) | Named fields, explanations, generation | 25 min |
@@ -51,7 +51,7 @@ Read [Probabilities, gently](05-probabilities-explained.md) first, then the
 
 ## What this documentation covers
 
-Pregex sits at the intersection of three familiar ideas:
+Probre sits at the intersection of three familiar ideas:
 
 1. **Regular expressions** describe the *shape* of a string (two uppercase
    letters, a dash, three digits).
@@ -60,11 +60,11 @@ Pregex sits at the intersection of three familiar ideas:
 3. **Learning from examples** fills in those probabilities automatically.
 
 The docs explain each piece, how they connect, and when to choose which of
-Pregex's four modeling backends.
+Probre's four modeling backends.
 
 ## Conventions used here
 
-- `P(x)` means "the probability Pregex assigns to string `x`".
+- `P(x)` means "the probability Probre assigns to string `x`".
 - `log_prob(x)` is the same number on a different scale; the
   [probabilities guide](05-probabilities-explained.md) explains why that's useful.
 - Code blocks marked `rust` are complete, runnable programs.

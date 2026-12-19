@@ -1,6 +1,6 @@
 # 12. Configuration and tuning
 
-Pregex has a small number of knobs. This chapter explains what they do and how
+Probre has a small number of knobs. This chapter explains what they do and how
 to choose values.
 
 ## Smoothing (`alpha`)
@@ -27,7 +27,7 @@ works. With fewer than ~20 examples, keep `1.0` to avoid overconfidence.
 
 ## Unbounded repeat cap
 
-**What it does:** `*`, `+`, and `{m,}` have no upper limit. Pregex expands
+**What it does:** `*`, `+`, and `{m,}` have no upper limit. Probre expands
 repeats into a finite structure, so it needs a maximum.
 
 **Default:** 32.
@@ -91,7 +91,7 @@ P(x) = λ · P_regex(x) + (1 − λ) · P_vomm(x)
 21 grid values and keeps the one with the highest log-likelihood.
 
 ```rust
-use pregex::fit_hybrid;
+use probre::fit_hybrid;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let train = ["AB-1", "CD-2", "EF-3"];
@@ -114,14 +114,14 @@ settles lower.
 
 Higher orders capture longer patterns (e.g. common bigrams/trigrams) but need
 more data. With fewer than ~100 examples, order 2 is safer. `min_context_count`
-controls when Pregex backs off to a shorter context; keep it at 1.
+controls when Probre backs off to a shorter context; keep it at 1.
 
 ## Random seed
 
 Sampling uses `rand::rngs::StdRng`. Use a fixed seed for reproducibility:
 
 ```rust
-use pregex::fit;
+use probre::fit;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

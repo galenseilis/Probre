@@ -15,7 +15,7 @@
 //! `lambda` can be supplied manually or tuned on held-out data by maximizing
 //! held-out log-likelihood.
 
-use crate::model::{FitStats, ModelFileError, PregexError, DEFAULT_UNBOUNDED_CAP};
+use crate::model::{FitStats, ModelFileError, ProbreError, DEFAULT_UNBOUNDED_CAP};
 use crate::pfa::Pfa;
 use crate::vomm::Vomm;
 use rand::Rng;
@@ -51,7 +51,7 @@ impl HybridModel {
     /// Build and fit a hybrid model with default settings.
     ///
     /// Defaults: `lambda = 0.8`, VOMM order 3, PFA with 20 EM iterations.
-    pub fn new(pattern: &str, strings: &[&str]) -> Result<Self, PregexError> {
+    pub fn new(pattern: &str, strings: &[&str]) -> Result<Self, ProbreError> {
         Self::with_config(pattern, strings, 0.8, 3, 1.0, 20)
     }
 
@@ -63,7 +63,7 @@ impl HybridModel {
         vomm_order: usize,
         vomm_alpha: f64,
         em_iterations: usize,
-    ) -> Result<Self, PregexError> {
+    ) -> Result<Self, ProbreError> {
         let mut pfa = Pfa::with_config(pattern, 1.0, DEFAULT_UNBOUNDED_CAP, em_iterations)?;
         pfa.fit(strings);
         let mut vomm = Vomm::with_config(vomm_order, vomm_alpha, 1.0);
@@ -178,7 +178,7 @@ fn log_mix(lambda: f64, lp_a: f64, lp_b: f64) -> f64 {
 }
 
 /// Convenience constructor: build and fit a hybrid model in one call.
-pub fn fit_hybrid(pattern: &str, strings: &[&str]) -> Result<HybridModel, PregexError> {
+pub fn fit_hybrid(pattern: &str, strings: &[&str]) -> Result<HybridModel, ProbreError> {
     HybridModel::new(pattern, strings)
 }
 

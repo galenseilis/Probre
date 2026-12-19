@@ -1,4 +1,4 @@
-use pregex::{fit, ProbabilisticRegex};
+use probre::{fit, ProbabilisticRegex};
 use rand::SeedableRng;
 use rand::rngs::StdRng;
 

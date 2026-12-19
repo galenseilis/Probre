@@ -7,7 +7,7 @@
 //! Run with:
 //!   cargo run --example slot_model
 
-use pregex::{fit_slot, SlotModel};
+use probre::{fit_slot, SlotModel};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

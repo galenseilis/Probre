@@ -13,7 +13,7 @@
 //! decoding/training.
 
 use crate::ast::Node;
-use crate::model::{FitStats, ModelFileError, PregexError, DEFAULT_UNBOUNDED_CAP};
+use crate::model::{FitStats, ModelFileError, ProbreError, DEFAULT_UNBOUNDED_CAP};
 use crate::parser::{any_default, parse};
 use rand::Rng;
 use serde::{Deserialize, Serialize};
@@ -134,7 +134,7 @@ impl Compiler {
         self.edges.push(Edge { from, to, emission, param });
     }
 
-    fn compile(mut self, pattern: &str) -> Result<Graph, PregexError> {
+    fn compile(mut self, pattern: &str) -> Result<Graph, ProbreError> {
         let ast = parse(pattern)?;
         let (start, accept) = self.compile_node(&ast, 0);
         let mut outgoing = vec![Vec::new(); self.n_states];
@@ -328,7 +328,7 @@ impl Pfa {
     /// Build a PFA from a regex pattern using defaults.
     ///
     /// Defaults: `alpha = 1.0`, unbounded-repeat cap `32`, EM iterations `20`.
-    pub fn new(pattern: &str) -> Result<Self, PregexError> {
+    pub fn new(pattern: &str) -> Result<Self, ProbreError> {
         Self::with_config(pattern, 1.0, DEFAULT_UNBOUNDED_CAP, 20)
     }
 
@@ -338,7 +338,7 @@ impl Pfa {
         alpha: f64,
         unbounded_cap: usize,
         em_iterations: usize,
-    ) -> Result<Self, PregexError> {
+    ) -> Result<Self, ProbreError> {
         let graph = Compiler::new(unbounded_cap).compile(pattern)?;
         Ok(Self {
             pattern: pattern.to_string(),
@@ -567,7 +567,7 @@ impl Pfa {
     /// # Examples
     ///
     /// ```
-    /// use pregex::Pfa;
+    /// use probre::Pfa;
     ///
     /// let pfa = Pfa::new("(cat|dog)").unwrap();
     /// let (lp, path) = pfa.viterbi("cat").unwrap();
@@ -843,7 +843,7 @@ fn weighted_pick(items: &[usize], weights: &[f64], rng: &mut (impl Rng + ?Sized)
 }
 
 /// Convenience constructor: build and train a PFA in one call.
-pub fn fit_pfa(pattern: &str, strings: &[&str]) -> Result<Pfa, PregexError> {
+pub fn fit_pfa(pattern: &str, strings: &[&str]) -> Result<Pfa, ProbreError> {
     let mut pfa = Pfa::new(pattern)?;
     pfa.fit(strings);
     Ok(pfa)

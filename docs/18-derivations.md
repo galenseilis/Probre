@@ -1,7 +1,7 @@
 # 18. Derivations (all the ways a string can match)
 
 This is an advanced chapter. You don't need it for basic use, but it explains one
-of the most interesting parts of Pregex and gives you access to the internal
+of the most interesting parts of Probre and gives you access to the internal
 decisions behind a score.
 
 ## What is a derivation?
@@ -29,7 +29,7 @@ Each of these is a distinct derivation.
 
 ## Why derivations matter
 
-Pregex's probability for a string is the **sum** of the probabilities of all its
+Probre's probability for a string is the **sum** of the probabilities of all its
 derivations. A string with three plausible readings can be three times more
 likely than one with a single equally-plausible reading. This is why the
 [backend guide](08-backends.md) recommends PFA for highly ambiguous templates.
@@ -72,7 +72,7 @@ produced each choice, so you can reconstruct the structure if you need it.
 ## Example: enumerate the parses
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit("(a|aa)+", &["aaa", "aa", "a"])?;
@@ -104,7 +104,7 @@ cargo run --example derivations
 ## Example: inspect a named field's span
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit("(?P<prefix>[A-Z]{2})-(?P<num>[0-9]{3})", &["AB-123"])?;
@@ -125,7 +125,7 @@ If you only need the extracted values, `extract_fields()` is simpler — see
 The PFA backend exposes the related idea through `viterbi()`:
 
 ```rust
-use pregex::fit_pfa;
+use probre::fit_pfa;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit_pfa("(a|aa)+", &["aaa", "aa", "a"])?;
@@ -142,7 +142,7 @@ edge so you can inspect the returned indices.
 
 ## When to use this API
 
-- **Debugging**: see exactly which branch or repeat count Pregex chose.
+- **Debugging**: see exactly which branch or repeat count Probre chose.
 - **Understanding ambiguity**: count derivations to find templates where the
   AST backend's hard-counting fit might be biased.
 - **Auditing**: show the evidence behind a probability in a regulated setting.

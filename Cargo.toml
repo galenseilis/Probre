@@ -1,18 +1,22 @@
 [package]
-name = "pregex"
+name = "probre"
 version = "0.1.0"
 edition = "2021"
 description = "Probabilistic models from regular expressions"
 license = "MIT"
 readme = "README.md"
-repository = "https://github.com/example/pregex"
+repository = "https://github.com/galenseilis/Pregex"
+homepage = "https://galenseilis.github.io/Pregex/"
+documentation = "https://docs.rs/probre"
+keywords = ["regex", "probabilistic", "automata", "markov", "anomaly-detection"]
+categories = ["parsing", "science", "algorithms"]
 
 [lib]
-name = "pregex"
+name = "probre"
 path = "src/lib.rs"
 
 [[bin]]
-name = "pregex"
+name = "probre"
 path = "src/main.rs"
 
 [dependencies]

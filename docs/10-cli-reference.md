@@ -1,7 +1,7 @@
 # 10. CLI reference
 
 All commands are invoked as `cargo run -- <command> ...` during development,
-or `pregex <command> ...` if the release binary is on your `PATH`.
+or `probre <command> ...` if the release binary is on your `PATH`.
 
 ## Command overview
 
@@ -15,7 +15,7 @@ or `pregex <command> ...` if the release binary is on your `PATH`.
 | `fields` | Extract named-group values from a string |
 | `induce` | Generate a regex from examples with an external inductor |
 
-Run `pregex --help` for a compact summary.
+Run `probre --help` for a compact summary.
 
 ## Common options
 
@@ -35,20 +35,20 @@ These can appear on most commands:
 ## `fit`
 
 ```bash
-pregex fit --pattern <REGEX> --examples <FILE> [--model ast|pfa|hybrid] [--save <FILE>]
+probre fit --pattern <REGEX> --examples <FILE> [--model ast|pfa|hybrid] [--save <FILE>]
 ```
 
 Learns parameters and prints a summary. Examples:
 
 ```bash
 # AST backend (default)
-pregex fit --pattern '(cat|dog)' --examples words.txt
+probre fit --pattern '(cat|dog)' --examples words.txt
 
 # PFA backend with parameter inspection
-pregex fit --pattern '[A-Z]{2}-[0-9]{2}' --examples codes.txt --model pfa
+probre fit --pattern '[A-Z]{2}-[0-9]{2}' --examples codes.txt --model pfa
 
 # Hybrid backend, saved for later
-pregex fit --pattern '[A-Z]{2}' --examples codes.txt --model hybrid --save m.json
+probre fit --pattern '[A-Z]{2}' --examples codes.txt --model hybrid --save m.json
 ```
 
 The stderr line `fit[...]: N strings (M matched, K unmatched)` tells you how
@@ -61,7 +61,7 @@ learned parameter summary like `char@2: char[A]=0.094, char[B]=0.094, ...`.
 ## `score`
 
 ```bash
-pregex score [--pattern <REGEX> | --load <FILE>] [--examples <FILE>]
+probre score [--pattern <REGEX> | --load <FILE>] [--examples <FILE>]
              [--strings <FILE>] [--model ast|pfa|hybrid] [<STRING>...]
 ```
 
@@ -71,14 +71,14 @@ Examples:
 
 ```bash
 # Positional strings
-pregex score --pattern '(cat|dog)' --examples words.txt cat dog bird
+probre score --pattern '(cat|dog)' --examples words.txt cat dog bird
 
 # Strings from a file (or stdin with '-')
-pregex score --pattern '[A-Z]{2}' --examples ex.txt --strings candidates.txt
-cat candidates.txt | pregex score --pattern '[A-Z]{2}' --examples ex.txt --strings -
+probre score --pattern '[A-Z]{2}' --examples ex.txt --strings candidates.txt
+cat candidates.txt | probre score --pattern '[A-Z]{2}' --examples ex.txt --strings -
 
 # Load a saved model — no pattern needed
-pregex score --load model.json --model pfa AB-12 zz-99
+probre score --load model.json --model pfa AB-12 zz-99
 ```
 
 Interpreting output:
@@ -94,14 +94,14 @@ backend if you need non-zero scores for near-misses.
 ## `sample`
 
 ```bash
-pregex sample [--pattern <REGEX> | --load <FILE>] [--examples <FILE>]
+probre sample [--pattern <REGEX> | --load <FILE>] [--examples <FILE>]
               [--model ast|pfa|hybrid] [-n <N>] [--seed <SEED>]
 ```
 
 Generates `N` strings (default 10). The seed makes results reproducible:
 
 ```bash
-pregex sample --pattern '[A-Z]{2}-[0-9]{2}' --examples ex.txt -n 5 --seed 0
+probre sample --pattern '[A-Z]{2}-[0-9]{2}' --examples ex.txt -n 5 --seed 0
 ```
 
 For the hybrid backend, roughly `--lambda` fraction of samples come from the
@@ -111,7 +111,7 @@ length is capped at 32 characters.
 ## `explain`
 
 ```bash
-pregex explain --pattern <REGEX> [--examples <FILE>] --string <STRING>
+probre explain --pattern <REGEX> [--examples <FILE>] --string <STRING>
 ```
 
 Uses the AST backend. Output shows whether the string matched, its probability,
@@ -132,25 +132,25 @@ repeat count, or character.
 ## `parse`
 
 ```bash
-pregex parse --pattern <REGEX>
+probre parse --pattern <REGEX>
 ```
 
-Prints the internal AST. Useful for checking how Pregex interprets a template:
+Prints the internal AST. Useful for checking how Probre interprets a template:
 
 ```bash
-pregex parse --pattern '[A-Z]{2}-\d{3}'
+probre parse --pattern '[A-Z]{2}-\d{3}'
 ```
 
 ## `fields`
 
 ```bash
-pregex fields --pattern <REGEX> [--examples <FILE>] --string <STRING>
+probre fields --pattern <REGEX> [--examples <FILE>] --string <STRING>
 ```
 
 Extracts named groups:
 
 ```bash
-pregex fields --pattern '(?P<prefix>[A-Z]{2})-(?P<num>[0-9]{3})' --string AB-123
+probre fields --pattern '(?P<prefix>[A-Z]{2})-(?P<num>[0-9]{3})' --string AB-123
 ```
 
 Output (tab-separated):
@@ -163,7 +163,7 @@ prefix	AB
 ## `induce`
 
 ```bash
-pregex induce --examples <FILE> [--inductor grex|rexpy|none] [--model ast|pfa|hybrid] [--save <FILE>]
+probre induce --examples <FILE> [--inductor grex|rexpy|none] [--model ast|pfa|hybrid] [--save <FILE>]
 ```
 
 | Inductor | Requirement |
@@ -176,13 +176,13 @@ Examples:
 
 ```bash
 # Just print the induced, normalized pattern
-pregex induce --examples codes.txt --inductor grex
+probre induce --examples codes.txt --inductor grex
 
 # Induce, fit a PFA, and save
-pregex induce --examples codes.txt --inductor grex --model pfa --save m.json
+probre induce --examples codes.txt --inductor grex --model pfa --save m.json
 
 # Normalize a hand-written pattern without external tools
-pregex induce --examples codes.txt --pattern '^[A-Z]{2}-\d{2}$'
+probre induce --examples codes.txt --pattern '^[A-Z]{2}-\d{2}$'
 ```
 
 ## Exit codes

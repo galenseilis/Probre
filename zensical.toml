@@ -1,9 +1,9 @@
 [project]
-site_name = "Pregex Documentation"
+site_name = "Probre Documentation"
 site_url = "https://galenseilis.github.io/Pregex/"
-site_description = "A beginner-to-end guide to Pregex: probabilistic models from regular expressions."
-site_author = "Pregex contributors"
-copyright = "&copy; 2026 Pregex contributors"
+site_description = "A beginner-to-end guide to Probre: probabilistic models from regular expressions."
+site_author = "Probre contributors"
+copyright = "&copy; 2026 Probre contributors"
 docs_dir = "docs"
 site_dir = "site"
 
@@ -14,7 +14,7 @@ edit_uri = "edit/main/docs/"
 nav = [
   { "Home" = "README.md" },
   { "Getting started" = [
-    { "1. What is Pregex?" = "01-what-is-pregex.md" },
+    { "1. What is Probre?" = "01-what-is-probre.md" },
     { "2. Installation" = "02-installation.md" },
     { "3. Your first model" = "03-first-model.md" },
     { "4. Regex templates" = "04-regex-templates.md" },

@@ -3,7 +3,7 @@
 //! Run with:
 //!   cargo run --example pfa_baum_welch
 
-use pregex::fit_pfa;
+use probre::fit_pfa;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

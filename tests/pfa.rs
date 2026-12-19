@@ -1,4 +1,4 @@
-use pregex::{fit, fit_pfa, Pfa};
+use probre::{fit, fit_pfa, Pfa};
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 

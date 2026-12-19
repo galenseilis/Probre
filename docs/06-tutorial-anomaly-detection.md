@@ -129,7 +129,7 @@ cargo run -- score --load license_model.json --model hybrid "$NEW_KEY"
 Or from Rust:
 
 ```rust
-use pregex::{HybridModel, Pfa};
+use probre::{HybridModel, Pfa};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let json = std::fs::read_to_string("license_model.json")?;

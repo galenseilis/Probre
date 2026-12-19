@@ -24,7 +24,7 @@ We'll use the regex `(cat|dog)`. Read it as:
 - `(` and `)` group a choice,
 - `cat|dog` means "either the literal text `cat` or the literal text `dog`".
 
-This regex says: *only* `cat` and `dog` are possible. Pregex will learn how
+This regex says: *only* `cat` and `dog` are possible. Probre will learn how
 likely each is.
 
 ## Step 3: Fit the model
@@ -61,7 +61,7 @@ Output columns are: probability, log-probability, the string.
 
 Interpretation:
 
-- `cat` has probability about 0.57. The raw count is 3 out of 5, but Pregex
+- `cat` has probability about 0.57. The raw count is 3 out of 5, but Probre
   applies smoothing: it pretends to have seen each option one extra time, giving
   `(3+1)/(5+2) = 4/7 ≈ 0.571`. See [Probabilities, gently](05-probabilities-explained.md).
 - `dog` has probability about 0.43 (`(2+1)/7 = 3/7`).
@@ -127,7 +127,7 @@ The [hybrid model](06-tutorial-anomaly-detection.md) fixes that.
 ## What you learned
 
 1. A regex template defines the allowed shape.
-2. Examples teach Pregex which allowed choices are common.
+2. Examples teach Probre which allowed choices are common.
 3. `score` gives a number, `explain` gives reasons, `sample` generates data.
 4. Saved models are self-contained JSON files.
 

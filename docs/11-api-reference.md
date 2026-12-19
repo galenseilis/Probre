@@ -1,6 +1,6 @@
 # 11. Rust API reference
 
-This is the reference for the `pregex` crate. For a guided introduction, see
+This is the reference for the `probre` crate. For a guided introduction, see
 [Your first model](03-first-model.md) and the [tutorials](06-tutorial-anomaly-detection.md).
 
 ## Crate layout
@@ -19,12 +19,12 @@ pub mod vomm;       // character Markov model
 Commonly used items are re-exported at the crate root:
 
 ```rust
-use pregex::{
+use probre::{
     fit, fit_hybrid, fit_pfa, fit_slot,
     ProbabilisticRegex, Pfa, HybridModel, SlotModel,
     Explanation, ExplainEvent, SlotExplanation, FitStats,
     Derivation, DerivationEvent, DerivationEventKind,
-    PregexError, ModelFileError, ParseError,
+    ProbreError, ModelFileError, ParseError,
     GrexInductor, RexpyInductor, Inductor, InductorError,
     induce_pattern, normalize,
     from_examples_ast, from_examples_pfa, from_examples_hybrid,
@@ -32,9 +32,9 @@ use pregex::{
 };
 
 // Additional public types live under their modules:
-//   pregex::slot::{Slot, SlotContribution}
-//   pregex::ast::Node
-//   pregex::hybrid::HybridModel (re-exported above)
+//   probre::slot::{Slot, SlotContribution}
+//   probre::ast::Node
+//   probre::hybrid::HybridModel (re-exported above)
 ```
 
 ## Convenience constructors
@@ -42,14 +42,14 @@ use pregex::{
 ### `fit`
 
 ```rust
-pub fn fit(pattern: &str, strings: &[&str]) -> Result<ProbabilisticRegex, PregexError>
+pub fn fit(pattern: &str, strings: &[&str]) -> Result<ProbabilisticRegex, ProbreError>
 ```
 
 Parse `pattern`, fit an AST model on `strings`, return it. The most common
 entry point.
 
 ```rust
-use pregex::fit;
+use probre::fit;
 let model = fit("(cat|dog)", &["cat", "dog"]).unwrap();
 assert!(model.prob("cat") > 0.0);
 ```
@@ -57,7 +57,7 @@ assert!(model.prob("cat") > 0.0);
 ### `fit_pfa`
 
 ```rust
-pub fn fit_pfa(pattern: &str, strings: &[&str]) -> Result<Pfa, PregexError>
+pub fn fit_pfa(pattern: &str, strings: &[&str]) -> Result<Pfa, ProbreError>
 ```
 
 Same, but for the PFA backend with default settings.
@@ -65,7 +65,7 @@ Same, but for the PFA backend with default settings.
 ### `fit_hybrid`
 
 ```rust
-pub fn fit_hybrid(pattern: &str, strings: &[&str]) -> Result<HybridModel, PregexError>
+pub fn fit_hybrid(pattern: &str, strings: &[&str]) -> Result<HybridModel, ProbreError>
 ```
 
 Builds a hybrid model (PFA + VOMM) with `lambda = 0.8`.
@@ -73,7 +73,7 @@ Builds a hybrid model (PFA + VOMM) with `lambda = 0.8`.
 ### `fit_slot`
 
 ```rust
-pub fn fit_slot(pattern: &str, strings: &[&str]) -> Result<SlotModel, PregexError>
+pub fn fit_slot(pattern: &str, strings: &[&str]) -> Result<SlotModel, ProbreError>
 ```
 
 Builds a field-factorized model from named groups.
@@ -90,8 +90,8 @@ pub struct ProbabilisticRegex {
 
 | Method | Signature | Purpose |
 |--------|-----------|---------|
-| `new` | `(&str) -> Result<Self, PregexError>` | Build an unfitted model (uniform parameters) |
-| `with_config` | `(&str, f64, usize) -> Result<Self, PregexError>` | Set smoothing `alpha` and unbounded-repeat cap |
+| `new` | `(&str) -> Result<Self, ProbreError>` | Build an unfitted model (uniform parameters) |
+| `with_config` | `(&str, f64, usize) -> Result<Self, ProbreError>` | Set smoothing `alpha` and unbounded-repeat cap |
 | `fit` | `(&mut self, &[String]) -> &mut Self` | Fit from owned strings |
 | `fit_strs` | `(&mut self, &[&str]) -> &mut Self` | Fit from string slices |
 | `log_prob` | `(&self, &str) -> f64` | Natural log of probability; `-inf` if no match |
@@ -113,7 +113,7 @@ pub struct ProbabilisticRegex {
 Example:
 
 ```rust
-use pregex::ProbabilisticRegex;
+use probre::ProbabilisticRegex;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 
@@ -141,7 +141,7 @@ pub struct Pfa {
 
 | Method | Signature | Purpose |
 |--------|-----------|---------|
-| `new` | `(&str) -> Result<Self, PregexError>` | Defaults: `alpha=1`, cap 32, 20 EM iterations |
+| `new` | `(&str) -> Result<Self, ProbreError>` | Defaults: `alpha=1`, cap 32, 20 EM iterations |
 | `with_config` | `(&str, f64, usize, usize)` | Set alpha, cap, EM iterations |
 | `fit` | `(&mut self, &[&str]) -> &mut Self` | Baum-Welch training |
 | `fit_em` | `(&mut self, &[&str], usize) -> &mut Self` | Baum-Welch with explicit iteration count |
@@ -159,7 +159,7 @@ pub struct Pfa {
 `node: usize`, and `values: Vec<(String, f64)>`.
 
 ```rust
-use pregex::fit_pfa;
+use probre::fit_pfa;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let pfa = fit_pfa("(cat|dog)", &["cat", "cat", "dog"])?;
@@ -209,7 +209,7 @@ pub struct SlotModel { /* ... */ }
 | `sample(&mut R)` | Generate a record by sampling each field |
 | `to_json` / `from_json` | Versioned JSON serialization |
 
-`Slot` (at `pregex::slot::Slot`) exposes `name`, `counts`, `probabilities`,\n`unseen_prob`, plus `prob(value)` and `is_unseen(value)`.
+`Slot` (at `probre::slot::Slot`) exposes `name`, `counts`, `probabilities`,\n`unseen_prob`, plus `prob(value)` and `is_unseen(value)`.
 `SlotExplanation` has `string`, `matched`, `log_prob`, `prob`, `fields`
 (`Vec<SlotContribution>`), and `rarity` (`Vec<String>`, rarest field first).
 `SlotContribution` has `name`, `value`, `prob`, `log_prob`, and `unseen`.
@@ -292,7 +292,7 @@ pub struct ExplainEvent {
 
 ### Errors
 
-- `PregexError::Parse(ParseError)` — invalid regex.
+- `ProbreError::Parse(ParseError)` — invalid regex.
 - `ModelFileError::Json(serde_json::Error)` — malformed JSON.
 - `ModelFileError::Invalid(String)` — wrong version/backend or node mismatch.
 - `InductorError` — `Spawn`, `Failed`, `EmptyOutput`, `Unsupported`.
@@ -301,8 +301,8 @@ All implement `Display` and `std::error::Error`.
 
 ## Parser helpers
 
-`pregex::parser::parse(pattern) -> Result<Node, ParseError>` returns the AST.
-`pregex::ast::Node` has variants `Empty`, `Literal`, `AnyChar`, `CharClass`,
+`probre::parser::parse(pattern) -> Result<Node, ParseError>` returns the AST.
+`probre::ast::Node` has variants `Empty`, `Literal`, `AnyChar`, `CharClass`,
 `Group`, `Sequence`, `Alternation`, `Repeat`.
 
 Character-set helpers: `digits()`, `lower()`, `upper()`, `word_chars()`,

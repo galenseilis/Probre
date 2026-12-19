@@ -1,18 +1,18 @@
 //! Regex inductor integration (cross-cutting roadmap item).
 //!
-//! An *inductor* generates a regex from example strings. Pregex can then use
+//! An *inductor* generates a regex from example strings. Probre can then use
 //! that regex as the structural template for a probabilistic model. This module
 //! provides:
 //!
 //! - [`Inductor`]: a pluggable trait for inductors.
 //! - [`GrexInductor`]: adapter for the [`grex`](https://github.com/pemistahl/grex) CLI.
 //! - [`RexpyInductor`]: adapter for the [`rexpy`](https://tdda.readthedocs.io/en/latest/rexpy-regex.html) Python package.
-//! - [`normalize`]: map common dialect constructs into Pregex's supported subset.
+//! - [`normalize`]: map common dialect constructs into Probre's supported subset.
 //! - [`induce_pattern`]: convenience function that induces and normalizes in one call.
 //!
 //! # Important
 //!
-//! The external tools are **optional**. Pregex does not bundle them. The
+//! The external tools are **optional**. Probre does not bundle them. The
 //! adapters shell out to `grex` / `python3 -m rexpy` and return a descriptive
 //! [`InductorError`] if the tool is not installed. You can always supply a
 //! regex directly instead (bring-your-own-regex).
@@ -20,7 +20,7 @@
 //! # Example
 //!
 //! ```no_run
-//! use pregex::inductor::{GrexInductor, Inductor, induce_pattern, normalize};
+//! use probre::inductor::{GrexInductor, Inductor, induce_pattern, normalize};
 //!
 //! let examples = ["AB-12", "CD-34"];
 //! // Requires the `grex` executable on PATH:
@@ -85,7 +85,7 @@ pub trait Inductor {
     /// Generate a regex pattern from example strings.
     ///
     /// The returned string may use dialect-specific syntax; callers should run
-    /// it through [`normalize`] before handing it to a Pregex model.
+    /// it through [`normalize`] before handing it to a Probre model.
     fn induce(&self, strings: &[&str]) -> Result<String, InductorError>;
 }
 
@@ -291,10 +291,10 @@ pub fn from_examples_hybrid<I: Inductor + ?Sized>(
         .map_err(|e| InductorError::Unsupported(e.to_string()))
 }
 
-/// Normalize common regex dialect constructs into Pregex's supported subset.
+/// Normalize common regex dialect constructs into Probre's supported subset.
 ///
 /// Currently handles:
-/// - leading `^` / trailing `$` anchors (stripped; Pregex matches full strings)
+/// - leading `^` / trailing `$` anchors (stripped; Probre matches full strings)
 /// - inline `(?i)` case-insensitive flag (expanded into `[a-zA-Z]`-style classes)
 /// - `\A` / `\z` anchors (mapped to `^` / `$`, then stripped)
 /// - POSIX character classes `[[:alpha:]]`, `[[:digit:]]`, `[[:alnum:]]`
@@ -341,7 +341,7 @@ pub fn normalize(pattern: &str) -> Result<String, InductorError> {
     // Alternate anchors.
     p = p.replace("\\A", "^").replace("\\z", "$").replace("\\Z", "$");
 
-    // Strip full-string anchors. Pregex always matches the whole string.
+    // Strip full-string anchors. Probre always matches the whole string.
     // Inductors sometimes emit more than one (e.g. `^(?i)^abc$`).
     while p.starts_with('^') {
         p = p[1..].to_string();
@@ -350,7 +350,7 @@ pub fn normalize(pattern: &str) -> Result<String, InductorError> {
         p.pop();
     }
 
-    // Validate that Pregex can parse the result.
+    // Validate that Probre can parse the result.
     crate::parser::parse(&p)
         .map_err(|e| InductorError::Unsupported(e.to_string()))?;
     Ok(p)

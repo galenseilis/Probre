@@ -1,6 +1,6 @@
 # 2. Installation
 
-Pregex is a Rust library crate with a command-line interface. You need a
+Probre is a Rust library crate with a command-line interface. You need a
 reasonably recent Rust toolchain (edition 2021; Rust 1.70 or newer is safe).
 
 ## Check your toolchain
@@ -16,15 +16,15 @@ If these commands fail, install Rust from <https://rustup.rs>.
 
 ```bash
 git clone https://github.com/galenseilis/Pregex.git
-cd Pregex
+cd Probre
 cargo build --release
 ```
 
-The binary is now at `target/release/pregex`. For convenience:
+The binary is now at `target/release/probre`. For convenience:
 
 ```bash
 export PATH="$PWD/target/release:$PATH"
-pregex --help
+probre --help
 ```
 
 While developing, `cargo run -- <args>` works without installing anything:
@@ -39,16 +39,16 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-pregex = { path = "../pregex" }   # adjust the path
+probre = { path = "../probre" }   # adjust the path
 rand = "0.8"
 ```
 
-(When Pregex is published to crates.io, this becomes `pregex = "0.1"`.)
+(When Probre is published to crates.io, this becomes `probre = "0.1"`.)
 
 Then in `src/main.rs`:
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let model = fit("(cat|dog)", &["cat", "dog"])?;
@@ -61,7 +61,7 @@ Run with `cargo run`.
 
 ## Optional: regex inductors
 
-Pregex can ask external tools to *generate* a regex from examples. These are
+Probre can ask external tools to *generate* a regex from examples. These are
 **not required** — you can always write the regex yourself.
 
 - **grex**: <https://github.com/pemistahl/grex>. Install with
@@ -90,7 +90,7 @@ Build the API documentation:
 
 ```bash
 cargo doc --no-deps
-open target/doc/pregex/index.html   # macOS; use xdg-open on Linux
+open target/doc/probre/index.html   # macOS; use xdg-open on Linux
 ```
 
 Run a bundled example:

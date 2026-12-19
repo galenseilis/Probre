@@ -1,5 +1,5 @@
-use pregex::inductor::{from_examples_ast, from_examples_hybrid, from_examples_pfa, induce_pattern, Inductor, InductorError};
-use pregex::{normalize, ProbabilisticRegex};
+use probre::inductor::{from_examples_ast, from_examples_hybrid, from_examples_pfa, induce_pattern, Inductor, InductorError};
+use probre::{normalize, ProbabilisticRegex};
 
 struct MockInductor {
     pattern: String,

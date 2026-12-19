@@ -1,6 +1,6 @@
 # 15. Mathematical appendix
 
-This chapter is optional. It gives the precise mathematics behind Pregex for
+This chapter is optional. It gives the precise mathematics behind Probre for
 readers who want it. If the notation is unfamiliar, read
 [Probabilities, gently](05-probabilities-explained.md) first, or skip this
 chapter entirely.
@@ -38,7 +38,7 @@ P(x | θ) = Σ_{d ∈ D(x)} P(d | θ)                       (2)
 
 If `D(x)` is empty, `P(x) = 0`.
 
-Computing (2) directly is exponential in the number of choice points. Pregex
+Computing (2) directly is exponential in the number of choice points. Probre
 uses dynamic programming:
 
 - **AST backend**: enumerates derivations for a string (fine for typical

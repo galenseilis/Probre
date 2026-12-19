@@ -1,4 +1,4 @@
-# 1. What is Pregex?
+# 1. What is Probre?
 
 ## The problem
 
@@ -30,17 +30,17 @@ even if 90% of your real data starts with `PRD`.
 
 ## The idea
 
-Pregex combines the two:
+Probre combines the two:
 
 > A regular expression defines **what is possible**.
 > Learned probabilities define **what is likely**.
 
-You give Pregex:
+You give Probre:
 
 1. a regex template (or let a tool infer one from examples), and
 2. a set of example strings.
 
-Pregex learns probabilities for every *choice point* in the template:
+Probre learns probabilities for every *choice point* in the template:
 
 - which branch of an alternation `(PRD|DEV)` is taken,
 - how many times a quantifier `[0-9]{1,3}` repeats,
@@ -61,13 +61,13 @@ Start
 
 Reading a string means walking a path through this book. The probability of
 the string is the product of the probabilities of the choices along the path.
-Pregex learns those percentages from your examples.
+Probre learns those percentages from your examples.
 
-If a string can be read in more than one way, Pregex adds up the probabilities
+If a string can be read in more than one way, Probre adds up the probabilities
 of all the readings. (The [mathematical appendix](15-math-appendix.md) explains
 this carefully; you don't need it to use the tool.)
 
-## What Pregex is good at
+## What Probre is good at
 
 - **Anomaly detection**: rank strings by plausibility and flag outliers.
 - **Validation with nuance**: not just "valid/invalid" but "how typical".
@@ -75,7 +75,7 @@ this carefully; you don't need it to use the tool.)
 - **Understanding structured data**: see which fields drive a low score.
 - **Probabilistic parsing**: handle templates where one string has several parses.
 
-## What Pregex is *not*
+## What Probre is *not*
 
 - A general-purpose regex engine. It supports a deliberately small,
   well-defined subset — see [Regex templates](04-regex-templates.md).

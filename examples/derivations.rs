@@ -1,4 +1,4 @@
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // An ambiguous template: "aaa" can be derived as a+a+a, aa+a, a+aa, etc.

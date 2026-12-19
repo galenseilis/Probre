@@ -1,6 +1,6 @@
-# Pregex Roadmap
+# Probre Roadmap
 
-Pregex builds **probabilistic models over strings using regular expressions as templates**.
+Probre builds **probabilistic models over strings using regular expressions as templates**.
 
 Pipeline:
 

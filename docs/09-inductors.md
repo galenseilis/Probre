@@ -2,7 +2,7 @@
 
 Writing a regex by hand is fine when you know the format. Sometimes you don't:
 you have a column of strings and want a tool to *infer* the pattern. That's
-called **regex induction**, and Pregex integrates two popular tools.
+called **regex induction**, and Probre integrates two popular tools.
 
 ## The two tools
 
@@ -11,7 +11,7 @@ called **regex induction**, and Pregex integrates two popular tools.
 | grex | Rust | `cargo install grex` | <https://github.com/pemistahl/grex> |
 | rexpy | Python | `pip install rexpy` | <https://tdda.readthedocs.io/en/latest/rexpy-regex.html> |
 
-Both are **optional**. Pregex works perfectly without them.
+Both are **optional**. Probre works perfectly without them.
 
 ## The pipeline
 
@@ -20,7 +20,7 @@ example strings
    │
    ├─ inductor (grex / rexpy) ──> raw regex (dialect-specific)
    │
-   ├─ normalize() ──────────────> Pregex-compatible regex
+   ├─ normalize() ──────────────> Probre-compatible regex
    │
    └─ fit model ────────────────> score / sample / explain
 ```
@@ -52,7 +52,7 @@ Output:
 pattern: [A-Z]{2}-\d{2}
 ```
 
-Note that the anchors were stripped — Pregex always matches whole strings.
+Note that the anchors were stripped — Probre always matches whole strings.
 
 ## CLI: induce and fit in one step
 
@@ -66,7 +66,7 @@ This prints the pattern, fits a PFA, and saves the model.
 ## Library: adapters
 
 ```rust
-use pregex::{GrexInductor, Inductor, RexpyInductor, induce_pattern};
+use probre::{GrexInductor, Inductor, RexpyInductor, induce_pattern};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let examples = ["AB-12", "CD-34"];
@@ -86,7 +86,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Convenience functions do induction, normalization, and fitting together:
 
 ```rust,no_run
-use pregex::{from_examples_ast, GrexInductor};
+use probre::{from_examples_ast, GrexInductor};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let examples = ["AB-12", "CD-34"];
@@ -105,7 +105,7 @@ common differences:
 
 | Input | Output | Why |
 |-------|--------|-----|
-| `^abc$` | `abc` | Pregex matches whole strings already |
+| `^abc$` | `abc` | Probre matches whole strings already |
 | `^(?i)^abc$` | `[aAbBcC]` | Inline case-insensitive flag expanded |
 | `[[:alpha:]]` | `[a-zA-Z]` | POSIX class to explicit range |
 | `(?<year>\d{4})` | `(?P<year>\d{4})` | Named-group syntax |
@@ -132,7 +132,7 @@ Any type implementing the `Inductor` trait works with all convenience
 functions:
 
 ```rust
-use pregex::inductor::{Inductor, InductorError, induce_pattern};
+use probre::inductor::{Inductor, InductorError, induce_pattern};
 
 struct MyInductor;
 

@@ -134,9 +134,9 @@ pub struct Derivation {
     pub events: Vec<DerivationEvent>,
 }
 
-/// Errors produced by Pregex.
+/// Errors produced by Probre.
 #[derive(Debug)]
-pub enum PregexError {
+pub enum ProbreError {
     /// The regex pattern could not be parsed.
     Parse(ParseError),
 }
@@ -163,14 +163,14 @@ impl From<serde_json::Error> for ModelFileError {
     fn from(e: serde_json::Error) -> Self { ModelFileError::Json(e) }
 }
 
-impl fmt::Display for PregexError {
+impl fmt::Display for ProbreError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self { PregexError::Parse(e) => write!(f, "{e}") }
+        match self { ProbreError::Parse(e) => write!(f, "{e}") }
     }
 }
-impl std::error::Error for PregexError {}
-impl From<ParseError> for PregexError {
-    fn from(e: ParseError) -> Self { PregexError::Parse(e) }
+impl std::error::Error for ProbreError {}
+impl From<ParseError> for ProbreError {
+    fn from(e: ParseError) -> Self { ProbreError::Parse(e) }
 }
 
 #[derive(Debug, Clone, Default)]
@@ -270,8 +270,8 @@ impl ProbabilisticRegex {
     ///
     /// # Errors
     ///
-    /// Returns [`PregexError::Parse`] if the pattern is invalid/unsupported.
-    pub fn new(pattern: &str) -> Result<Self, PregexError> {
+    /// Returns [`ProbreError::Parse`] if the pattern is invalid/unsupported.
+    pub fn new(pattern: &str) -> Result<Self, ProbreError> {
         Self::with_config(pattern, 1.0, DEFAULT_UNBOUNDED_CAP)
     }
 
@@ -282,8 +282,8 @@ impl ProbabilisticRegex {
     ///
     /// # Errors
     ///
-    /// Returns [`PregexError::Parse`] if the pattern is invalid/unsupported.
-    pub fn with_config(pattern: &str, alpha: f64, unbounded_cap: usize) -> Result<Self, PregexError> {
+    /// Returns [`ProbreError::Parse`] if the pattern is invalid/unsupported.
+    pub fn with_config(pattern: &str, alpha: f64, unbounded_cap: usize) -> Result<Self, ProbreError> {
         let ast = parse(pattern)?;
         let mut nodes = Vec::new();
         flatten_nodes(&ast, &mut nodes);
@@ -406,7 +406,7 @@ impl ProbabilisticRegex {
 
     /// Fit model parameters from example strings.
     ///
-    /// For each string that fully matches the template, Pregex finds a
+    /// For each string that fully matches the template, Probre finds a
     /// derivation (parse) and counts the choices made (which alternation branch,
     /// which repeat count, which char). Counts are then converted to smoothed
     /// probabilities.
@@ -481,7 +481,7 @@ impl ProbabilisticRegex {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit;
+    /// use probre::fit;
     ///
     /// let model = fit("(a|aa)+", &["a", "aa", "aaa"]).unwrap();
     /// let derivs = model.derivations("aaa");
@@ -515,12 +515,12 @@ impl ProbabilisticRegex {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit;
+    /// use probre::fit;
     ///
     /// let model = fit("(?P<cc>[A-Z]{2})-(?P<num>[0-9]{2})", &["US-42", "DE-99"]).unwrap();
     /// let d = model.best_derivation("US-42").unwrap();
     /// assert!((d.log_prob - model.log_prob("US-42")).abs() < 1e-12);
-    /// assert!(d.events.iter().any(|e| matches!(&e.kind, pregex::DerivationEventKind::GroupStart(name, _) if name == "cc")));
+    /// assert!(d.events.iter().any(|e| matches!(&e.kind, probre::DerivationEventKind::GroupStart(name, _) if name == "cc")));
     /// ```
     pub fn best_derivation(&self, s: &str) -> Option<Derivation> {
         let mut best: Option<Derivation> = None;
@@ -549,7 +549,7 @@ impl ProbabilisticRegex {
     /// # Examples
     ///
     /// ```
-    /// use pregex::fit;
+    /// use probre::fit;
     ///
     /// let model = fit("(a|aa)+", &["a", "aa", "aaa"]).unwrap();
     /// assert_eq!(model.derivation_count("aaa"), model.derivations("aaa").len());
@@ -896,17 +896,17 @@ fn node_type_name(n: &Node) -> &'static str {
 ///
 /// # Errors
 ///
-/// Returns [`PregexError::Parse`] if the pattern is invalid/unsupported.
+/// Returns [`ProbreError::Parse`] if the pattern is invalid/unsupported.
 ///
 /// # Examples
 ///
 /// ```
-/// use pregex::fit;
+/// use probre::fit;
 ///
 /// let model = fit("[ab]", &["a", "a", "b"]).unwrap();
 /// assert!(model.prob("a") > model.prob("b"));
 /// ```
-pub fn fit(pattern: &str, strings: &[&str]) -> Result<ProbabilisticRegex, PregexError> {
+pub fn fit(pattern: &str, strings: &[&str]) -> Result<ProbabilisticRegex, ProbreError> {
     let mut m = ProbabilisticRegex::new(pattern)?;
     m.fit_strs(strings);
     Ok(m)

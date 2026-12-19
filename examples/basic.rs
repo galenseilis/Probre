@@ -1,9 +1,9 @@
-//! Basic Pregex example: learn a tiny distribution over an alternation.
+//! Basic Probre example: learn a tiny distribution over an alternation.
 //!
 //! Run with:
 //!   cargo run --example basic
 
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // The regex is the structural template. The examples teach probabilities.

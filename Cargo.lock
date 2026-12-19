@@ -47,7 +47,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pregex"
+name = "probre"
 version = "0.1.0"
 dependencies = [
  "rand",

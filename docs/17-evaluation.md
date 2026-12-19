@@ -26,7 +26,7 @@ Score every validation string and average the log-probabilities. Higher is
 better. This measures how well the model predicts data it hasn't seen.
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let train = ["AB-123", "CD-456", "AB-789"];
@@ -113,7 +113,7 @@ AUC tells you ranking quality; deployment needs a cutoff. A practical method:
 4. Measure the false-positive rate on more held-out clean data.
 
 ```rust
-use pregex::fit;
+use probre::fit;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let train = ["AB-123", "CD-456", "AB-789"];
