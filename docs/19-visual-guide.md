@@ -73,8 +73,8 @@ The AST backend learns a probability distribution over the choices in that tree.
 ```mermaid
 flowchart TD
     subgraph Template
-        A[Alt: cat|dog] --> B[Branch 0: "cat"]
-        A --> C[Branch 1: "dog"]
+        A["Alt: cat or dog"] --> B["Branch 0: cat"]
+        A --> C["Branch 1: dog"]
     end
     subgraph Learned parameters
         P["alternation weights\nP(cat)=0.67, P(dog)=0.33"]
@@ -149,17 +149,17 @@ independent slot with its own categorical distribution.
 
 ```mermaid
 flowchart TD
-    T["Template\n(?P<kind>PRD|DEV)-(?P<region>US|EU)-(?P<id>[0-9]{4})"] --> P[Parse groups]
-    P --> K[kind slot]
-    P --> R[region slot]
-    P --> I[id slot]
-    D[Training rows] --> K
+    T["Template: kind-region-id"] --> P["Parse named groups"]
+    P --> K["kind slot"]
+    P --> R["region slot"]
+    P --> I["id slot"]
+    D["Training rows"] --> K
     D --> R
     D --> I
     K --> DK["P(PRD)=0.80\nP(DEV)=0.20"]
     R --> DR["P(US)=0.75\nP(EU)=0.25"]
     I --> DI["P(0001)=...\nP(0042)=..."]
-    DK --> Score["P(x)=P(kind)*P(region)*P(id)"]
+    DK --> Score["P(x) = P(kind) * P(region) * P(id)"]
     DR --> Score
     DI --> Score
 ```
@@ -179,11 +179,11 @@ is useful when near-misses should get non-zero probability.
 
 ```mermaid
 flowchart LR
-    X[Input string] --> R[Regex/PFA branch\nP_regex(x)]
-    X --> V[VOMM branch\nP_vomm(x)]
-    R --> Mix["P(x)=λ*P_regex(x) + (1-λ)*P_vomm(x)"]
+    X["Input string"] --> R["Regex/PFA branch\nP_regex(x)"]
+    X --> V["VOMM branch\nP_vomm(x)"]
+    R --> Mix["P(x) = lambda * P_regex(x) + (1-lambda) * P_vomm(x)"]
     V --> Mix
-    Mix --> O[Final score]
+    Mix --> O["Final score"]
 ```
 
 ```mermaid
@@ -204,13 +204,13 @@ Some templates can generate the same string in more than one way.
 
 ```mermaid
 flowchart TD
-    S["String: aaa\nTemplate: (a|aa)+"] --> D1["Derivation 1: a + a + a"]
+    S["String: aaa\nTemplate: (a or aa) repeated"] --> D1["Derivation 1: a + a + a"]
     S --> D2["Derivation 2: aa + a"]
     S --> D3["Derivation 3: a + aa"]
     D1 --> Sum["P(aaa) = P(d1) + P(d2) + P(d3)"]
     D2 --> Sum
     D3 --> Sum
-    D1 --> Best["best_derivation() = argmax P(di)"]
+    D1 --> Best["best_derivation = argmax P(di)"]
     D2 --> Best
     D3 --> Best
 ```
@@ -219,11 +219,11 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Q{What do you need?} -->|Just score/sample/explain| AST[AST backend]
-    Q -->|Ambiguous regex, EM training| PFA[PFA backend]
-    Q -->|Named fields with per-field rarity| Slot[Slot backend]
-    Q -->|Near-misses should not be 0| Hyb[Hybrid / VOMM]
-    Q -->|Inspect parse choices| Deriv[derivations() / viterbi()]
+    Q{"What do you need?"} -->|"Score / sample / explain"| AST["AST backend"]
+    Q -->|"Ambiguous regex, EM training"| PFA["PFA backend"]
+    Q -->|"Named fields with per-field rarity"| Slot["Slot backend"]
+    Q -->|"Near-misses should not be 0"| Hyb["Hybrid / VOMM"]
+    Q -->|"Inspect parse choices"| Deriv["derivations / viterbi"]
 ```
 
 ## Next steps
