@@ -28,3 +28,9 @@ rustc-ice-*.txt
 
 # Local caches
 .cache/
+
+# Python packaging
+python/dist/
+python/build/
+python/src/*.egg-info/
+*.egg-info/
