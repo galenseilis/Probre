@@ -168,29 +168,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ## CLI
 
 ```bash
-# Fit and save a model
-cargo run -- fit --pattern '[A-Z]{2}-[0-9]{2}' --examples examples.txt --save model.json
+# Fit and save a model (using bundled sample data)
+cargo run -- fit --pattern '[A-Z]{2}-[0-9]{3}' --examples examples/data/ids.txt --save model.json
 
 # Fit and inspect PFA parameters
-cargo run -- fit --pattern '(cat|dog)' --examples examples.txt --model pfa
+cargo run -- fit --pattern '(cat|dog)' --examples examples/data/animals.txt --model pfa
 
 # Score strings (AST backend by default)
-cargo run -- score --pattern '(cat|dog)' --examples examples.txt cat dog bird
+cargo run -- score --pattern '(cat|dog)' --examples examples/data/animals.txt cat dog bird
 
 # Score with the PFA backend
-cargo run -- score --pattern '[A-Z]{2}' --examples examples.txt --model pfa AB ZZ ab
+cargo run -- score --pattern '[A-Z]{2}' --examples examples/data/ids.txt --model pfa AB ZZ ab
 
 # Score using a saved model (no --pattern needed)
 cargo run -- score --load model.json --model pfa AB-12 ZZ-00
 
 # Sample strings (with optional seed)
-cargo run -- sample --pattern '[A-Z]{2}-[0-9]{2}' --examples examples.txt -n 5 --seed 0
+cargo run -- sample --pattern '[A-Z]{2}-[0-9]{3}' --examples examples/data/ids.txt -n 5 --seed 0
 
 # Score near-misses with the hybrid backend
-cargo run -- score --pattern '[A-Z]{2}-[0-9]{2}' --examples examples.txt --model hybrid AB-12 ab-12 zzz
+cargo run -- score --pattern '[A-Z]{2}-[0-9]{3}' --examples examples/data/ids.txt --model hybrid AB-123 ab-123 zzz
 
 # Explain a string (AST backend)
-cargo run -- explain --pattern '(cat|dog)' --examples examples.txt --string cat
+cargo run -- explain --pattern '(cat|dog)' --examples examples/data/animals.txt --string cat
 
 # Extract named-group fields
 cargo run -- fields --pattern '(?P<prefix>[A-Z]{2})-(?P<num>[0-9]{3})' --string AB-123
@@ -206,8 +206,8 @@ cargo run -- parse --pattern '[A-Z]{2}-[0-9]{2}'
 
 # Visualize the regex AST / PFA / learned distributions
 cargo run -- viz --pattern '(cat|dog)' --format dot
-cargo run -- viz --pattern '(cat|dog)' --examples examples.txt --model ast --format chart
-cargo run -- viz --pattern '[A-Z]{2}-[0-9]{3}' --model pfa --format mermaid
+cargo run -- viz --pattern '(cat|dog)' --examples examples/data/animals.txt --model ast --format chart
+cargo run -- viz --pattern '[A-Z]{2}-[0-9]{3}' --examples examples/data/ids.txt --model pfa --format mermaid
 ```
 
 `--examples`, `--strings`, `--load`, and `--save` use file paths; `--examples -` and `--strings -` read stdin.

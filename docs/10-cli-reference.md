@@ -220,6 +220,28 @@ Formats:
 
 Errors are printed to stderr with a short message.
 
+## Sample data files
+
+The repository includes small example data files you can use directly:
+
+- `examples/data/animals.txt` — `cat`/`dog` labels
+- `examples/data/ids.txt` — IDs like `AB-123`
+- `examples/data/emails.txt` — simple email-like strings
+
+```bash
+# Score with a bundled file
+cargo run -- score --pattern '(cat|dog)' --examples examples/data/animals.txt cat dog bird
+
+# Fit and chart learned distributions
+cargo run -- viz --pattern '(cat|dog)' --examples examples/data/animals.txt --model ast --format chart
+
+# Fit a PFA on structured IDs
+cargo run -- fit --pattern '[A-Z]{2}-[0-9]{3}' --examples examples/data/ids.txt --model pfa
+
+# Visualize the PFA graph
+cargo run -- viz --pattern '[A-Z]{2}-[0-9]{3}' --model pfa --format dot
+```
+
 ## Input file format
 
 `--examples` and `--strings` files contain one string per line. Empty lines are

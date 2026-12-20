@@ -1,0 +1,7 @@
+cat
+cat
+dog
+cat
+dog
+dog
+cat

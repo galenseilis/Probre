@@ -1,0 +1,4 @@
+alice@example.com
+bob@test.org
+carol@example.net
+dave@test.com
