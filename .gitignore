@@ -34,3 +34,6 @@ python/dist/
 python/build/
 python/src/*.egg-info/
 *.egg-info/
+
+# Generated visualizations (local only)
+viz/
