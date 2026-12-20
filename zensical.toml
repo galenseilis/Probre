@@ -40,7 +40,7 @@ nav = [
   { "Model details" = [
     { "AST model" = "20-ast-model.md" },
     { "PFA model" = "21-pfa-model.md" },
-    { "Slot model" = "22-slot-model.md" },
+    { "Slot-factorized model" = "22-slot-model.md" },
     { "VOMM and hybrid" = "23-vomm-and-hybrid.md" },
   ] },
   { "Reference" = [
@@ -49,7 +49,7 @@ nav = [
     { "Configuration & tuning" = "12-configuration-and-tuning.md" },
     { "FAQ & troubleshooting" = "13-faq-and-troubleshooting.md" },
     { "Glossary" = "14-glossary.md" },
-    { "Mathematical appendix" = "15-math-appendix.md" },
+    { "References" = "15-references.md" },
   ] },
 ]
 

@@ -36,17 +36,15 @@ Start at [Your first model](03-first-model.md), then jump to
 
 ### I want to understand the models in detail
 
-Read the model chapters:
+Read [Probabilities, gently](05-probabilities-explained.md) first, then the
+model chapters:
 
 - [AST model](20-ast-model.md)
 - [PFA model](21-pfa-model.md)
-- [Slot model](22-slot-model.md)
+- [Slot-factorized model](22-slot-model.md)
 - [VOMM and hybrid](23-vomm-and-hybrid.md)
 
-### I want to understand the math
-
-Read [Probabilities, gently](05-probabilities-explained.md) first, then the
-[Mathematical appendix](15-math-appendix.md).
+For primary sources, see [References](15-references.md).
 
 ### I just need to look something up
 

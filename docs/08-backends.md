@@ -111,4 +111,4 @@ Trying to load a model with the wrong `--model` produces a clear error.
 ## Next steps
 
 - [Configuration & tuning](12-configuration-and-tuning.md)
-- [Mathematical appendix](15-math-appendix.md)
+- [References](15-references.md)

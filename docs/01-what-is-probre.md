@@ -64,7 +64,7 @@ the string is the product of the probabilities of the choices along the path.
 Probre learns those percentages from your examples.
 
 If a string can be read in more than one way, Probre adds up the probabilities
-of all the readings. (The [mathematical appendix](15-math-appendix.md) explains
+of all the readings. (The [references](15-references.md) explains
 this carefully; you don't need it to use the tool.)
 
 ## What Probre is good at

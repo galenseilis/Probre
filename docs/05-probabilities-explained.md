@@ -161,4 +161,11 @@ best path.
 
 - [Tutorial: anomaly detection](06-tutorial-anomaly-detection.md)
 - [Backend selection](08-backends.md)
-- [Mathematical appendix](15-math-appendix.md)
+- [References](15-references.md)
+
+## Sources
+
+- Additive (Laplace) smoothing: Laplace (1814); see also Manning & Schütze (1999).
+- Log-probability / numerical stability in probabilistic models: standard practice; see Durbin et al. (1998) and Manning & Schütze (1999).
+
+Full citations: [References](15-references.md).

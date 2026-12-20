@@ -181,3 +181,15 @@ Useful methods: `new`/`with_config`, `fit`, `fit_viterbi`, `log_prob`, `prob`,
 Use PFA when you need exact path-marginal scoring, soft EM, or Viterbi path
 analysis. For simple named-field extraction workflows, [Slot](22-slot-model.md)
 may be more direct.
+
+## Sources
+
+- Viterbi decoding: Viterbi (1967); tutorial treatment in Rabiner (1989).
+- Forward-backward / Baum-Welch: Baum et al. (1970); Rabiner (1989); Durbin
+  et al. (1998).
+- EM: Dempster, Laird, & Rubin (1977).
+- Regex-to-automaton construction lineage (general): Thompson (1968). Probre's
+  compiler is a direct implementation for the supported regex subset.
+
+See [References](15-references.md) for full citations.
+

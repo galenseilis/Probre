@@ -11,7 +11,7 @@ PCRE features. See [Regex templates](04-regex-templates.md).
 ### Do I need to know statistics?
 
 No. Start with [Probabilities, gently](05-probabilities-explained.md). The
-[Mathematical appendix](15-math-appendix.md) is optional.
+[References](15-references.md) is optional.
 
 ### Why does my string get probability 0?
 

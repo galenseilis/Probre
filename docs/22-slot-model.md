@@ -1,6 +1,12 @@
-# 22. Slot model (`SlotModel`)
+# 22. Slot-factorized model (`SlotModel`)
 
-This chapter explains the slot-factorized backend for named-group templates.
+This chapter explains Probre's slot-factorized backend for named-group templates.
+
+> **Terminology note.** `SlotModel` is a descriptive name used by Probre, not a
+> standard named model class in the literature. Mathematically it is a factorized
+> model over named capture groups: one categorical distribution per field, with
+> an independence assumption across fields (a naive-Bayes-style factorization
+> over extracted fields). See [References](15-references.md).
 
 ## What the model is
 
@@ -157,3 +163,13 @@ Let $k$ be the number of named slots and $m$ training strings.
 Use SlotModel for structured records where named fields are the unit of
 explanation. For full-regex distributions or ambiguous parses, use
 [AST](20-ast-model.md) or [PFA](21-pfa-model.md).
+
+## Sources
+
+- Additive smoothing: Laplace (1814); Manning & Schütze (1999).
+- Factorized/independence-model context (related, not the same as this
+  implementation name): Duda, Hart, & Stork (2001) on naive Bayes; Pearl (1988)
+  on factorized probabilistic models.
+
+See [References](15-references.md) for full citations and terminology note.
+

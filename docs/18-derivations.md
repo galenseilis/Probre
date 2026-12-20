@@ -154,5 +154,5 @@ presents the best derivation in a friendlier format.
 ## Next steps
 
 - [Backend selection](08-backends.md)
-- [Mathematical appendix](15-math-appendix.md)
+- [References](15-references.md)
 - [API reference](11-api-reference.md)

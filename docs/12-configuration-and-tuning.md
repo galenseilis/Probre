@@ -170,4 +170,4 @@ held-out strings.
 ## Next steps
 
 - [FAQ & troubleshooting](13-faq-and-troubleshooting.md)
-- [Mathematical appendix](15-math-appendix.md)
+- [References](15-references.md)

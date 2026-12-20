@@ -231,4 +231,4 @@ flowchart TD
 - [What is Probre?](01-what-is-probre.md)
 - [Backend selection](08-backends.md)
 - [Derivations](18-derivations.md)
-- [Mathematical appendix](15-math-appendix.md)
+- [References](15-references.md)

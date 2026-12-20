@@ -32,7 +32,7 @@ No math or machine-learning background required.
 | See model/data diagrams | [19. Visual guide](docs/19-visual-guide.md) |
 | Tune parameters | [12. Configuration](docs/12-configuration-and-tuning.md) |
 | Get unstuck | [13. FAQ](docs/13-faq-and-troubleshooting.md) |
-| Learn the theory | [15. Math appendix](docs/15-math-appendix.md) |
+| Learn the theory | [15. References](docs/15-references.md) |
 
 The docs include tutorials, how-to guides, a full API reference, a glossary,
 and a gentle explanation of the mathematics.

@@ -147,3 +147,12 @@ Use Hybrid when input is messy and you want graceful degradation. Use strict
 AST/PFA/Slot when non-matching strings should have probability zero.
 
 See also: [Backend selection](08-backends.md), [Evaluation](17-evaluation.md).
+
+## Sources
+
+- Variable-order Markov / backoff context models: Cleary & Witten (1984, PPM);
+  Ron, Singer, & Tishby (1996); Begleiter, El-Yaniv, & Yona (2004).
+- Additive smoothing: Laplace (1814); Manning & Schütze (1999).
+- Mixture modeling uses standard probability identities; see
+  [References](15-references.md).
+

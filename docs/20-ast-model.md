@@ -201,3 +201,13 @@ Useful methods: `fit_strs`, `log_prob`, `prob`, `sample`, `explain`,
 Use AST when you want a fast, inspectable baseline with clear per-choice
 parameters and explanations. If ambiguity or path-marginal training matters
 more, use [PFA](21-pfa-model.md).
+
+## Sources
+
+- Additive (Laplace) smoothing: Laplace (1814); practical treatment in Manning
+  & Schütze (1999). See [References](15-references.md).
+- Maximum-likelihood / EM background for count-based estimation: Dempster,
+  Laird, & Rubin (1977); Manning & Schütze (1999).
+- Probabilistic grammar/derivation view (related context): Manning & Schütze
+  (1999).
+
