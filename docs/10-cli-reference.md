@@ -88,8 +88,9 @@ Interpreting output:
 0.00000000e0	-inf	bird
 ```
 
-`-inf` means the string is impossible under a strict template. Use the hybrid
-backend if you need non-zero scores for near-misses.
+`-inf` means the model assigned probability $0$ to the string. For a strict
+template backend, this happens when the string does not match the template. Use
+the hybrid backend if you need non-zero scores for near-misses.
 
 ## `sample`
 

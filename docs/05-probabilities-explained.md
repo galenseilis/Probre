@@ -1,98 +1,136 @@
 # 5. Probabilities, gently
 
-No formulas until the end. This chapter explains what Probre's numbers mean
-using everyday reasoning.
+This chapter explains what Probre's numbers mean. It introduces notation as it
+goes, so you do not need prior probability background.
 
-## Probability as "how surprised should I be?"
+## What a probability is
 
-A probability is a number between 0 and 1:
+A **probability** assigns a number to an event. We write the probability of an
+event $A$ as $P(A)$. Probabilities follow a few rules:
 
-- **1** means "certain".
-- **0** means "impossible".
-- **0.5** means "a coin flip".
-- **0.001** means "very surprising".
+- $0 \le P(A) \le 1$ for any event $A$.
+- If $A$ and $B$ cannot both happen, then $P(A \text{ or } B) = P(A) + P(B)$.
+- The probabilities of all mutually exclusive outcomes in a model add up to $1$.
 
-Probre assigns a probability to each string. A high score means the string
-looks like the examples you trained on. A low score means it's unusual.
+In Probre, the events are usually “the model generated string $x$”, so we write
+$P(x)$.
 
-If you have 10 example strings and 3 are `cat`, the raw frequency is:
+Two edge values need care:
 
-```text
-3 / 10 = 0.3
-```
+- $P(A)=0$ means $A$ is a **null event** under the model (it receives no
+  probability mass). It does **not** mean $A$ is logically impossible in every
+  mathematical setting.
+- $P(A)=1$ means $A$ happens **almost surely** under the model. It does **not**
+  mean there is no other imaginable outcome in every mathematical setting.
 
-Probre adjusts this slightly with smoothing (explained below), so the reported
-probability will be close to 0.3 but not exactly equal. That's the whole idea:
-count what you saw, then soften the counts. The rest is bookkeeping for more
-complicated templates.
+For the discrete string models used by Probre, you can read $P(x)=0$ as “this
+model assigns no mass to $x$.” In a strict regex backend, that happens when $x$
+does not match the template at all.
+
+## A small example
+
+If you train on 10 strings and 3 of them are `cat`, the observed frequency is
+
+$$
+\frac{3}{10} = 0.3.
+$$
+
+Probre adjusts counts slightly with smoothing (below), so the reported
+probability may be close to $0.3$ without being exactly $0.3$. The core idea is
+simple: estimate choice probabilities from counts, then use those probabilities
+to score whole strings.
 
 ## Multiplying choices
 
-Suppose a code has two parts:
+Suppose a code has two independent parts:
 
-```text
-tier:  PRD (80%) or DEV (20%)
-region: US (50%) or EU (50%)
-```
+| Part | Value | Probability |
+|------|-------|-------------|
+| tier | `PRD` | $0.8$ |
+| tier | `DEV` | $0.2$ |
+| region | `US` | $0.5$ |
+| region | `EU` | $0.5$ |
 
-If the choices are independent, the probability of `PRD-US` is:
+If the choices are independent, the probability of the combined outcome
+`PRD-US` is the product
 
-```text
-0.8 × 0.5 = 0.4
-```
+$$
+P(\texttt{PRD-US}) = P(\texttt{PRD}) \times P(\texttt{US}) = 0.8 \times 0.5 = 0.4.
+$$
 
-This is why Probre talks about *choice points*: every alternation, repeat
-count, and character-class position is a little dice roll. The probability of
-a full string is the product of all the dice rolls along its path.
+This is why Probre talks about *choice points*: alternations, repeat counts, and
+character-class positions are modeled choices. The probability of a full string
+is the product of the probabilities along the path that generated it.
 
-## Why nothing is ever exactly zero (smoothing)
+When there is more than one valid path, Probre sums path probabilities:
 
-If you train on `cat`, `cat`, `cat` and never see `dog`, a naive model would say
-`P(dog) = 0`. But maybe `dog` is possible and you just didn't observe it.
+$$
+P(x) = \sum_{d \in D(x)} P(d),
+$$
 
-Probre uses **additive smoothing** (also called Laplace smoothing): pretend you
-saw every option a small number of extra times. With smoothing strength
-`alpha = 1`:
+where $D(x)$ is the set of derivations (parse paths) that produce $x$.
 
-```text
-P(cat) = (3 + 1) / (3 + 2) = 4/5 = 0.8
-P(dog) = (0 + 1) / (3 + 2) = 1/5 = 0.2
-```
+## Why nothing gets zeroed out by one unseen example (smoothing)
 
-The `+1` in the numerator is the pretend observation; the `+2` in the
-denominator is one extra for each of the two options. Nothing is impossible,
-and common things stay common.
+If you train on `cat`, `cat`, `cat` and never see `dog`, a raw frequency
+estimate would give
 
-This is why `ZZ-00` in the earlier tutorial got a small non-zero score even
-though `Z` and `0` were never seen in those positions.
+$$
+\hat{P}(\texttt{dog}) = \frac{0}{3} = 0.
+$$
+
+That is often too sharp: an unseen value may still be possible. Probre uses
+**additive smoothing** (Laplace smoothing): add a small constant $\alpha$ to each
+count before normalizing.
+
+With $\alpha = 1$ and two options:
+
+$$
+P(\texttt{cat}) = \frac{3 + 1}{3 + 2} = \frac{4}{5} = 0.8,
+\qquad
+P(\texttt{dog}) = \frac{0 + 1}{3 + 2} = \frac{1}{5} = 0.2.
+$$
+
+The $+1$ in each numerator is the smoothing mass; the $+2$ in the denominator is
+one $+1$ for each of the two options. This keeps unseen-but-allowed choices from
+being assigned zero probability, while preserving the ordering of observed
+frequencies.
 
 ## Why we use log-probability
 
-Multiplying many small probabilities creates very tiny numbers that computers
-handle poorly. Taking the natural logarithm turns multiplication into addition:
+Multiplying many small probabilities produces very small numbers. Taking the
+natural logarithm turns products into sums:
 
-```text
-log(0.8 × 0.5) = log(0.8) + log(0.5) = -0.223 + (-0.693) = -0.916
-```
+$$
+\log(ab) = \log(a) + \log(b).
+$$
+
+For example,
+
+$$
+\log(0.8 \times 0.5) = \log(0.8) + \log(0.5) \approx -0.223 + (-0.693) = -0.916.
+$$
 
 Rules of thumb:
 
-| Probability | log-probability |
-|-------------|-----------------|
-| 1 | 0 |
-| 0.5 | -0.69 |
-| 0.1 | -2.30 |
-| 0.01 | -4.61 |
-| 0 | -∞ (negative infinity) |
+| Probability $p$ | $\log(p)$ (natural log) |
+|-----------------|-------------------------|
+| $1$ | $0$ |
+| $0.5$ | $-0.693\ldots$ |
+| $0.1$ | $-2.303\ldots$ |
+| $0.01$ | $-4.605\ldots$ |
+| $0$ | $-\infty$ |
 
 So:
 
-- **Higher log-probability is better** (closer to zero).
-- `-inf` means "impossible under this template".
-- A difference of about 2.3 in log-probability means roughly 10× more likely.
+- A larger (closer to $0$) log-probability means more probability mass under the model.
+- $\log P(x) = -\infty$ means $P(x)=0$ under that model.
+- A log-probability difference of about $\log(10) \approx 2.303$ corresponds to
+  a factor of about $10$ in probability.
 
-Probre gives you both `prob()` and `log_prob()`. Use `prob()` when talking to
-humans, `log_prob()` when comparing or thresholding.
+Probre gives you both `prob()` and `log_prob()`. Use `prob()` when you want a
+direct probability value; use `log_prob()` for comparisons, thresholds, and
+numerical stability.
 
 ## Thresholding for anomaly detection
 
@@ -100,61 +138,27 @@ A practical workflow:
 
 1. Score a set of known-good strings.
 2. Look at the distribution of their log-probabilities.
-3. Pick a cutoff below most of them (e.g. the 1st percentile).
-4. Flag new strings below that cutoff as anomalies.
+3. Pick a cutoff below most of them (for example, a low percentile).
+4. Flag new strings below that cutoff for review.
 
 The [anomaly detection tutorial](06-tutorial-anomaly-detection.md) walks
 through this.
 
 ## When a string has multiple parses
 
-A string like `aaa` under the template `(a|aa)+` can be generated in several
-ways. Probre's scoring adds up the probabilities of all the ways, so the final
-probability is
+A string like `aaa` can match the template `(a|aa)+` in several ways. Probre
+scores the string by summing over those parses:
 
-```text
-P(string) = sum over paths of P(path)
-```
+$$
+P(\texttt{aaa}) = P(d_1) + P(d_2) + P(d_3) + \cdots
+$$
 
-This is why the PFA backend can give a higher score than a single-path method.
-With a fixed, unambiguous template this subtlety disappears.
-
-## The optional math
-
-<details>
-<summary>Click to see the formal notation</summary>
-
-Let `T` be a template and `x` a string. A derivation `d` is a sequence of
-choices that generates `x`. Each choice point `i` has a categorical
-distribution `p_i`; let `p_i(d)` be the probability assigned to the choice
-made by derivation `d`.
-
-The probability of one derivation is:
-
-```
-P(d) = Π_i p_i(d)
-```
-
-The probability of the string is the sum over all derivations:
-
-```
-P(x) = Σ_{d : d generates x} P(d)
-```
-
-Parameters are estimated by maximizing the likelihood of the training data.
-The AST backend uses the single most likely derivation per string (hard
-counting). The PFA backend uses the forward-backward algorithm (soft expected
-counts, Baum-Welch / EM). Additive smoothing with strength `alpha` gives
-
-```
-p_i(k) = (count_i(k) + alpha) / (Σ_j count_i(j) + alpha * K_i)
-```
-
-where `K_i` is the number of possible choices at point `i`.
-
-</details>
+where each $d_i$ is one derivation. This is why the PFA backend can differ from
+a single-best-path view: `prob()` sums paths, while Viterbi methods report the
+best path.
 
 ## Next steps
 
 - [Tutorial: anomaly detection](06-tutorial-anomaly-detection.md)
-- [Mathematical appendix](15-math-appendix.md) (deeper)
+- [Backend selection](08-backends.md)
+- [Mathematical appendix](15-math-appendix.md)

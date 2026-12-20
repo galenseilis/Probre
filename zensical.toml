@@ -7,6 +7,11 @@ copyright = "&copy; 2026 Probre contributors"
 docs_dir = "docs"
 site_dir = "site"
 
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
 repo_url = "https://github.com/galenseilis/Probre"
 repo_name = "galenseilis/Probre"
 edit_uri = "edit/main/docs/"
@@ -91,6 +96,7 @@ def_list = {}
 footnotes = {}
 md_in_html = {}
 toc.permalink = true
+pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}
 pymdownx.caret = {}
 pymdownx.details = {}

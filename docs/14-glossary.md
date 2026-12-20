@@ -58,8 +58,9 @@ zero probability. See [Probabilities, gently](05-probabilities-explained.md).
 **Likelihood** — How probable the training data is under a model; the quantity
 fitting tries to maximize.
 
-**Log-probability** — Natural logarithm of a probability. Ranges from 0 (certain)
-down to `-inf` (impossible). Higher is better.
+**Log-probability** — The natural logarithm of a probability, $\log P(x)$.
+For $P(x) \in (0,1]$, $\log P(x) \in (-\infty, 0]$; values closer to $0$ mean
+higher probability. $P(x)=0$ corresponds to $\log P(x)=-\infty$.
 
 **Mixture** — A weighted sum of two probability distributions.
 

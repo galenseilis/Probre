@@ -61,15 +61,17 @@ Output columns are: probability, log-probability, the string.
 
 Interpretation:
 
-- `cat` has probability about 0.57. The raw count is 3 out of 5, but Probre
-  applies smoothing: it pretends to have seen each option one extra time, giving
-  `(3+1)/(5+2) = 4/7 ≈ 0.571`. See [Probabilities, gently](05-probabilities-explained.md).
-- `dog` has probability about 0.43 (`(2+1)/7 = 3/7`).
-- `bird` is impossible under this template, so probability 0.
+- `cat` has probability about $0.571$. The raw count is 3 out of 5, but Probre
+  applies smoothing: it adds one pseudo-count per option, giving
+  $(3+1)/(5+2) = 4/7 \approx 0.571$. See [Probabilities, gently](05-probabilities-explained.md).
+- `dog` has probability about $0.429$ ($(2+1)/7 = 3/7$).
+- `bird` does not match the template, so the model assigns it $P(\texttt{bird}) = 0$
+  and $\log P(\texttt{bird}) = -\infty$.
 
-> **Why the weird `-0.559616`?** That is `log(0.571)`, the natural logarithm.
-> Logs are easier for computers to work with and avoid tiny numbers.
-> [Probabilities, gently](05-probabilities-explained.md) explains this.
+> **Why the weird `-0.559616`?** That is $\log(4/7) \approx -0.5596$, the natural
+> logarithm of the probability. Logs are convenient for computation and for
+> comparing very small values. [Probabilities, gently](05-probabilities-explained.md)
+> explains this.
 
 ## Step 5: Explain a score
 

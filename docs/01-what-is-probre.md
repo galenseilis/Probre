@@ -91,7 +91,7 @@ this carefully; you don't need it to use the tool.)
 | **AST** (`ProbabilisticRegex`) | Fast fitting, clear explanations, named fields |
 | **PFA** (`Pfa`) | Exact probabilities when a string has many possible parses; soft EM training |
 | **Slot** (`SlotModel`) | Field-level scoring and explanations for structured records |
-| **Hybrid** (`HybridModel`) | Messy data where near-misses should be unlikely, not impossible |
+| **Hybrid** (`HybridModel`) | Messy data where near-misses should get low probability, not be ruled out by the template |
 
 The [backend selection guide](08-backends.md) goes deeper.
 

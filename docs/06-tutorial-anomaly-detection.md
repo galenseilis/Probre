@@ -63,10 +63,10 @@ You'll see that:
 - Known keys score relatively high.
 - `PRD-US-9999` is well-formed but uses unusual digits.
 - `XXX-ZZ-0000` is well-formed but uses unseen letters — very low.
-- `prd-us-0042` (lowercase) is **impossible** under the strict model.
+- `prd-us-0042` (lowercase) has $P(x)=0$ under the strict model because it does not match the template.
 
-That last case is the problem. A typo should be flagged as unlikely, not
-dismissed as "not even in the language".
+That last case is the problem. A typo should usually be flagged as low-probability,
+not assigned zero probability just because the strict template rejects it.
 
 ## Step 4: Use the hybrid model for graceful degradation
 
