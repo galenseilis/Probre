@@ -34,6 +34,15 @@ Start at [Your first model](03-first-model.md), then jump to
 [Backend selection guide](08-backends.md) and the
 [Rust API reference](11-api-reference.md).
 
+### I want to understand the models in detail
+
+Read the model chapters:
+
+- [AST model](20-ast-model.md)
+- [PFA model](21-pfa-model.md)
+- [Slot model](22-slot-model.md)
+- [VOMM and hybrid](23-vomm-and-hybrid.md)
+
 ### I want to understand the math
 
 Read [Probabilities, gently](05-probabilities-explained.md) first, then the

@@ -28,6 +28,7 @@ No math or machine-learning background required.
 | Find a quick recipe | [16. Cookbook](docs/16-cookbook.md) |
 | Measure model quality | [17. Evaluation](docs/17-evaluation.md) |
 | Understand ambiguity | [18. Derivations](docs/18-derivations.md) |
+| Read model internals | [20. AST](docs/20-ast-model.md) · [21. PFA](docs/21-pfa-model.md) · [22. Slot](docs/22-slot-model.md) · [23. VOMM/Hybrid](docs/23-vomm-and-hybrid.md) |
 | See model/data diagrams | [19. Visual guide](docs/19-visual-guide.md) |
 | Tune parameters | [12. Configuration](docs/12-configuration-and-tuning.md) |
 | Get unstuck | [13. FAQ](docs/13-faq-and-troubleshooting.md) |
